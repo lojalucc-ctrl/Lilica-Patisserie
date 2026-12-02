@@ -2481,6 +2481,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 // e movido para dentro do submit, DEPOIS que passa em todas as validações
 // e o WhatsApp é de fato aberto. Assim só conta conversão real (in-page).
 
+// ===== Anúncios do Google: guarda o clique (gclid) por 90 dias e manda um código no WhatsApp =====
+// Troque pelo endereço que aparece no painel em Marketing > Conexão
+const ENDERECO_DO_APP = "https://swxxvwoilgzsmluvlgux.supabase.co";
+
+(function guardarCliqueDoAnuncio(){
+  try {
+    const p = new URLSearchParams(window.location.search);
+    const clique = { gclid: p.get("gclid"), gbraid: p.get("gbraid"), wbraid: p.get("wbraid") };
+    if (clique.gclid || clique.gbraid || clique.wbraid) {
+      localStorage.setItem("lilica_anuncio", JSON.stringify(Object.assign(clique, { quando: Date.now() })));
+    }
+  } catch (e) {}
+})();
+
+function codigoDoAnuncio(){
+  try {
+    const salvo = JSON.parse(localStorage.getItem("lilica_anuncio") || "null");
+    if (!salvo || Date.now() - salvo.quando > 90 * 24 * 60 * 60 * 1000) return "";
+    if (!salvo.codigo) {
+      const letras = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const sorteio = crypto.getRandomValues(new Uint8Array(6));
+      salvo.codigo = Array.from(sorteio, function(x){ return letras[x % letras.length]; }).join("");
+      localStorage.setItem("lilica_anuncio", JSON.stringify(salvo));
+    }
+    if (ENDERECO_DO_APP.indexOf("SEU-PROJETO") === -1) {
+      const dados = JSON.stringify({ codigo: salvo.codigo, gclid: salvo.gclid, gbraid: salvo.gbraid, wbraid: salvo.wbraid, quando: salvo.quando, pagina: location.href });
+      const url = ENDERECO_DO_APP + "/functions/v1/ads-clique";
+      const enviado = navigator.sendBeacon && navigator.sendBeacon(url, new Blob([dados], { type: "text/plain" }));
+      if (!enviado) fetch(url, { method: "POST", body: dados, keepalive: true, headers: { "content-type": "text/plain" } }).catch(function(){});
+    }
+    return salvo.codigo;
+  } catch (e) { return ""; }
+}
+
 const whatsappForm = document.getElementById("whatsappForm");
 
 whatsappForm.addEventListener("submit", function(event){
@@ -2519,7 +2553,11 @@ Aguardo mais informações 💖`;
 
   const numero = "5511961904854";
 
-  const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+  // Se a pessoa veio de um anúncio do Google, o código liga a conversa à campanha
+  const codigo = codigoDoAnuncio();
+  const mensagemFinal = codigo ? `${mensagem}\n\nCódigo do orçamento: ${codigo}` : mensagem;
+
+  const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagemFinal)}`;
 
   window.open(url, "_blank");
 
