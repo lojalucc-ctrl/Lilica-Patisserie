@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-ocasiao="casamento">
+<head>
+<!-- Google Tag Manager (mesmo contêiner da home; esta página manda eventos próprios, não o cta_conversion da home) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M62532ZT');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bem-casados artesanais de doce de leite | Lilica Patisserie</title>
+<meta name="description" content="Bem-casado artesanal de doce de leite, embrulhado à mão nas cores da sua festa. R$ 3,97 a unidade, a partir de 50. Casamento, nascimento (bem-nascido) e empresas. Degustação grátis em São Paulo.">
+<!-- Página de teste para campanhas novas: fora do Google orgânico para não competir com a home -->
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#F6F3EF">
+<meta property="og:title" content="Bem-casados artesanais | Lilica Patisserie">
+<meta property="og:description" content="Bem-casado de doce de leite embrulhado à mão nas cores da sua festa. Degustação grátis.">
+<meta property="og:image" content="https://www.lilicapatisserie.com.br/bem-casados/img/compartilhar.jpg">
+<meta property="og:url" content="https://www.lilicapatisserie.com.br/bem-casados/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+// Ocasião vinda do anúncio (?ocasiao=nascimento | empresa | casamento): define o texto antes de desenhar a página
+(function(){
+  try {
+    var o = (new URLSearchParams(location.search).get('ocasiao') || '').toLowerCase();
+    var mapa = { nascimento: 'nascimento', 'bem-nascido': 'nascimento', bemnascido: 'nascimento', maternidade: 'nascimento', empresa: 'empresa', corporativo: 'empresa', casamento: 'casamento' };
+    if (mapa[o]) document.documentElement.setAttribute('data-ocasiao', mapa[o]);
+  } catch (e) {}
+})();
+
+// ===== Anúncios do Google: guarda o clique desta página por 90 dias =====
+// Chave própria desta página (a home usa "lilica_anuncio"), para medir a campanha nova sem misturar com a atual.
+var ENDERECO_DO_APP = "https://swxxvwoilgzsmluvlgux.supabase.co";
+var CHAVE_ANUNCIO = "lilica_anuncio_bc";
+
+(function guardarCliqueDoAnuncio(){
+  try {
+    var p = new URLSearchParams(location.search);
+    var clique = { gclid: p.get("gclid"), gbraid: p.get("gbraid"), wbraid: p.get("wbraid") };
+    if (clique.gclid || clique.gbraid || clique.wbraid) {
+      var limpa = new URL(location.href);
+      ["gclid", "gbraid", "wbraid"].forEach(function(k){ limpa.searchParams.delete(k); });
+      clique.quando = Date.now();
+      clique.pagina = limpa.origin + limpa.pathname + limpa.search;
+      localStorage.setItem(CHAVE_ANUNCIO, JSON.stringify(clique));
+    }
+  } catch (e) {}
+})();
+
+// Devolve o código de 6 letras que vai no fim da mensagem do WhatsApp e avisa o app (ads-clique)
+function codigoDoAnuncio(){
+  try {
+    var salvo = JSON.parse(localStorage.getItem(CHAVE_ANUNCIO) || "null");
+    if (!salvo || Date.now() - salvo.quando > 90 * 24 * 60 * 60 * 1000) return "";
+    if (!salvo.codigo) {
+      var letras = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      var sorteio = crypto.getRandomValues(new Uint8Array(6));
+      salvo.codigo = Array.from(sorteio, function(x){ return letras[x % letras.length]; }).join("");
+      localStorage.setItem(CHAVE_ANUNCIO, JSON.stringify(salvo));
+    }
+    var dados = JSON.stringify({ codigo: salvo.codigo, gclid: salvo.gclid, gbraid: salvo.gbraid, wbraid: salvo.wbraid, quando: salvo.quando, pagina: salvo.pagina || (location.origin + location.pathname) });
+    var url = ENDERECO_DO_APP + "/functions/v1/ads-clique";
+    var enviado = navigator.sendBeacon && navigator.sendBeacon(url, new Blob([dados], { type: "text/plain" }));
+    if (!enviado) fetch(url, { method: "POST", body: dados, keepalive: true, headers: { "content-type": "text/plain" } }).catch(function(){});
+    return salvo.codigo;
+  } catch (e) { return ""; }
+}
+</script>
+
+<style>
+:root{
+  --linho:#F6F3EF;
+  --linho-fundo:#EFE8E0;
+  --papel-claro:#FBF9F6;
+  --rendado:#E5D3C4;
+  --crepom:#D6C2B0;
+  --crepom-escuro:#CBB6A4;
+  --taupe:#8C786A;
+  --cacau-suave:#6B5A4E;
+  --cacau:#3B332E;
+  --noz:#1A120E;
+  --noz-clara:#241913;
+  --erro:#9A3B2E;
+  --fita-escolhida:#7B7F4B;
+  --serif:'Cormorant Garamond', 'Cormorant', Georgia, serif;
+  --sans:'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --largura:1160px;
+  --respiro:clamp(72px, 10vw, 128px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--linho);color:var(--cacau);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cacau);outline-offset:3px;border-radius:6px}
+.escuro :focus-visible{outline-color:var(--linho)}
+.so-leitor{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.envolve{width:min(100% - 40px, var(--largura));margin-inline:auto}
+
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;margin:0;text-wrap:balance}
+h1{font-size:clamp(37px, 5.4vw, 66px)}
+h2{font-size:clamp(34px, 4.6vw, 54px)}
+h3{font-size:clamp(24px, 2.4vw, 30px);line-height:1.15}
+p{margin:0}
+.texto-largo{max-width:58ch}
+.suave{color:var(--cacau-suave)}
+
+/* Botões */
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:999px;border:0;background:var(--cacau);color:var(--linho);font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background-color .2s ease, transform .2s ease}
+.botao:hover{background:#2A231F}
+.botao:active{transform:translateY(1px)}
+.botao-claro{background:var(--linho);color:var(--noz)}
+.botao-claro:hover{background:#fff}
+.botao-whats svg{width:20px;height:20px;flex:none}
+.link-sublinhado{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--crepom-escuro)}
+.link-sublinhado:hover{text-decoration-color:currentColor}
+
+/* Topo */
+.topo{position:sticky;top:0;z-index:30;background:rgba(246,243,239,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s ease}
+.topo.rolou{border-bottom-color:rgba(203,182,164,.55)}
+.topo .envolve{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.topo img{width:150px}
+.topo .botao{min-height:42px;padding:10px 20px;font-size:14px}
+
+/* Abertura */
+.abertura{padding:clamp(24px, 4vw, 48px) 0 clamp(56px, 8vw, 96px)}
+.abertura .envolve{display:grid;gap:40px;align-items:center}
+.escolha-ocasiao{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:28px}
+.escolha-ocasiao > span{font-size:14px;color:var(--cacau-suave)}
+.alternador{display:inline-flex;padding:4px;border-radius:999px;background:var(--linho-fundo);border:1px solid rgba(203,182,164,.6)}
+.alternador button{border:0;background:transparent;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;color:var(--cacau-suave);transition:background-color .2s, color .2s}
+.alternador button[aria-pressed="true"]{background:var(--cacau);color:var(--linho)}
+.variante{display:none}
+html[data-ocasiao="casamento"] .variante[data-para~="casamento"],
+html[data-ocasiao="nascimento"] .variante[data-para~="nascimento"],
+html[data-ocasiao="empresa"] .variante[data-para~="empresa"]{display:block}
+.abertura h1{max-width:17ch}
+.abertura .linha-fina{margin-top:22px;font-size:17px;max-width:46ch;color:var(--cacau-suave)}
+.mesmo-doce{margin-top:14px;font-size:14px;color:var(--cacau-suave);max-width:46ch}
+.preco{margin-top:30px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.preco strong{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1;letter-spacing:-.01em}
+.preco span{font-size:15px;color:var(--cacau-suave)}
+.acoes{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.arco{position:relative;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--rendado);aspect-ratio:4/4.6;max-height:640px;width:100%}
+.arco img{width:100%;height:100%;object-fit:cover}
+.arco .variante img{position:absolute;inset:0}
+.arco .variante{position:absolute;inset:0}
+
+/* Faixa de confiança */
+.confianca{background:var(--linho-fundo);border-block:1px solid rgba(203,182,164,.5)}
+.confianca .envolve{display:grid;gap:22px;padding:38px 0}
+.confianca blockquote{margin:0;font-family:var(--serif);font-size:clamp(24px, 2.6vw, 32px);line-height:1.25;max-width:34ch}
+.confianca ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.confianca li{display:flex;gap:12px;align-items:baseline;font-size:15px}
+.confianca li::before{content:"";flex:none;width:18px;height:6px;border-radius:3px;background:var(--fita-escolhida);transform:translateY(-2px);transition:background-color .4s ease}
+
+/* O doce */
+.secao{padding:var(--respiro) 0}
+.doce .envolve{display:grid;gap:44px;align-items:start}
+.doce figure{margin:0;border-radius:24px;overflow:hidden;background:var(--rendado)}
+.doce figure img{width:100%;aspect-ratio:852/1007;object-fit:cover}
+.doce h2{max-width:18ch}
+.doce .texto-largo{margin-top:22px;font-size:17px}
+.ficha{margin:34px 0 0;display:grid;border-top:1px solid var(--crepom)}
+.ficha div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--crepom)}
+.ficha dt{font-weight:600;font-size:14px}
+.ficha dd{margin:0;font-size:15px;color:var(--cacau-suave)}
+.um-sabor{margin-top:28px;padding-left:18px;border-left:2px solid var(--fita-escolhida);font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.4;max-width:44ch;transition:border-color .4s ease}
+
+/* Monte a sua combinação (seção escura, como a prateleira das fotos) */
+.escuro{background:var(--noz);color:var(--linho)}
+.cores h2{max-width:16ch}
+.cores .introducao{margin-top:18px;max-width:52ch;color:#D9CBBE;font-size:16px}
+.cores-grade{margin-top:48px;display:grid;gap:36px;align-items:start}
+.cores-grade > *{min-width:0}
+.vitrine{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%, #3A2A20 0%, #241913 55%, #1A120E 100%);padding:28px 18px 0}
+.vitrine svg{display:block;width:100%;height:auto}
+.p{fill:var(--papel);transition:fill .45s ease}
+.f{fill:var(--fita);transition:fill .45s ease}
+.legenda-vitrine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:16px 20px 20px;font-size:14px;color:#D9CBBE}
+.legenda-vitrine strong{color:var(--linho);font-weight:500}
+.cai{animation:cair .7s cubic-bezier(.2,.8,.25,1) both;animation-play-state:paused}
+.cai.c2{animation-delay:.12s}
+.cai.c3{animation-delay:.3s}
+.vitrine.visivel .cai{animation-play-state:running}
+@keyframes cair{from{transform:translateY(-36px);opacity:0}to{transform:none;opacity:1}}
+.etiqueta{opacity:0;transition:opacity .35s ease}
+.vitrine.com-tag .etiqueta{opacity:1}
+.controles{display:grid;gap:30px;grid-template-columns:minmax(0, 1fr)}
+.controles h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.01em;line-height:1.4}
+.controles fieldset{border:0;margin:0;padding:0;min-width:0}
+.controles legend{padding:0;font-size:15px;font-weight:600;margin-bottom:12px}
+.controles legend span{font-weight:400;color:#D9CBBE}
+.sugestoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sugestao{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(214,194,176,.35);background:transparent;color:var(--linho);border-radius:999px;padding:7px 14px 7px 8px;font-size:13px;cursor:pointer;transition:border-color .2s, background-color .2s}
+.sugestao:hover{border-color:rgba(214,194,176,.8)}
+.sugestao[aria-pressed="true"]{background:rgba(246,243,239,.1);border-color:var(--linho)}
+.mini{position:relative;width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.mini::after{content:"";position:absolute;left:8px;top:0;bottom:0;width:6px;background:var(--f)}
+.amostras{display:flex;flex-wrap:wrap;gap:10px}
+.amostra{position:relative}
+.amostra input{position:absolute;opacity:0;width:1px;height:1px}
+.amostra label{display:block;width:40px;height:40px;border-radius:50%;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18), 0 0 0 0 var(--linho);transition:box-shadow .2s ease, transform .2s ease}
+.amostra label:hover{transform:scale(1.06)}
+.amostra input:checked + label{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18), 0 0 0 3px var(--noz), 0 0 0 5px var(--linho)}
+.amostra input:focus-visible + label{outline:2px solid var(--linho);outline-offset:6px}
+.interruptor{display:flex;gap:16px;align-items:flex-start;cursor:pointer}
+.interruptor input{position:absolute;opacity:0;width:1px;height:1px}
+.trilho{flex:none;position:relative;width:48px;height:28px;border-radius:999px;background:rgba(246,243,239,.18);transition:background-color .2s;margin-top:2px}
+.trilho::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--linho);transition:transform .2s ease}
+.interruptor input:checked + .trilho{background:var(--fita-escolhida)}
+.interruptor input:checked + .trilho::after{transform:translateX(20px)}
+.interruptor input:focus-visible + .trilho{outline:2px solid var(--linho);outline-offset:3px}
+.interruptor strong{display:block;font-weight:600;font-size:15px}
+.interruptor small{display:block;font-size:14px;color:#D9CBBE;line-height:1.55;margin-top:2px}
+.aviso-cor{font-size:13px;color:#BFAE9F;line-height:1.6}
+
+/* Ocasiões */
+.ocasioes-grade{margin-top:52px;display:grid;gap:52px}
+.ocasiao{display:grid;gap:22px;align-content:start}
+.ocasiao figure{margin:0;border-radius:200px 200px 22px 22px;overflow:hidden;background:var(--rendado);aspect-ratio:4/4.4}
+.ocasiao figure img{width:100%;height:100%;object-fit:cover}
+.ocasiao p{font-size:15.5px;color:var(--cacau-suave)}
+.ocasiao ol{margin:4px 0 0;padding:0;list-style:none;counter-reset:passo;display:grid;gap:12px}
+.ocasiao ol li{counter-increment:passo;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15px}
+.ocasiao ol li::before{content:counter(passo);font-family:var(--serif);font-size:24px;line-height:1.05;color:var(--cacau)}
+.ocasiao ul{margin:4px 0 0;padding:0 0 0 18px;display:grid;gap:6px;font-size:15px}
+.nota{font-size:14px;color:var(--cacau-suave);border-top:1px solid var(--crepom);padding-top:12px}
+.outras-ocasioes{margin-top:44px;font-size:15px;color:var(--cacau-suave);max-width:70ch}
+html[data-ocasiao="nascimento"] .ocasiao-nascimento{order:-1}
+html[data-ocasiao="empresa"] .ocasiao-empresa{order:-1}
+
+/* Passos */
+.passos{background:var(--papel-claro);border-block:1px solid rgba(203,182,164,.45)}
+.passos ol{margin:52px 0 0;padding:0;list-style:none;display:grid;gap:34px;counter-reset:etapa;position:relative}
+.passos li{counter-increment:etapa;position:relative;padding-left:64px}
+.passos li::before{content:counter(etapa);position:absolute;left:0;top:-6px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--linho);border:1px solid var(--crepom-escuro);font-family:var(--serif);font-size:24px}
+.passos ol::before{content:"";position:absolute;left:21px;top:30px;bottom:30px;width:2px;background:var(--fita-escolhida);opacity:.55;transition:background-color .4s ease}
+.passos h3{font-family:var(--sans);font-size:16px;font-weight:600;line-height:1.4}
+.passos li p{margin-top:6px;font-size:15px;color:var(--cacau-suave);max-width:40ch}
+
+/* Degustação */
+.degustacao .envolve{display:grid;gap:36px;align-items:center}
+.degustacao figure{margin:0;border-radius:24px;overflow:hidden;background:var(--rendado)}
+.degustacao figure img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:56% 60%}
+.degustacao .texto-largo{margin-top:18px;font-size:17px}
+.detalhes-degustacao{margin:26px 0 30px;padding:0;list-style:none;display:grid;gap:8px}
+.detalhes-degustacao li{display:grid;grid-template-columns:96px 1fr;gap:12px;font-size:15px;padding-bottom:8px;border-bottom:1px solid var(--crepom)}
+.detalhes-degustacao li b{font-weight:600}
+
+/* Depoimentos */
+.depoimentos{background:var(--linho-fundo)}
+.depoimentos-lista{margin:44px 0 0;padding:0 0 8px;list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:min(86%, 380px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.depoimentos-lista::-webkit-scrollbar{display:none}
+.depoimentos-lista li{scroll-snap-align:start}
+.depoimento{margin:0;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:var(--papel-claro);border:1px solid rgba(203,182,164,.55);border-radius:22px;padding:28px 26px}
+.depoimento blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.42}
+.depoimento figcaption{font-size:14px;font-weight:600}
+.depoimento figcaption span{display:block;font-weight:400;color:var(--cacau-suave)}
+.estrelas{color:#A88B5A;letter-spacing:2px;font-size:14px}
+.dica-rolar{margin-top:14px;font-size:13px;color:var(--cacau-suave)}
+
+/* Orçamento */
+.orcamento h2{max-width:20ch}
+.orcamento .introducao{margin-top:16px;font-size:17px;color:var(--cacau-suave);max-width:50ch}
+.formulario{margin-top:44px;display:grid;gap:28px;align-items:start}
+.campos{display:grid;gap:22px;background:var(--papel-claro);border:1px solid rgba(203,182,164,.6);border-radius:26px;padding:clamp(22px, 4vw, 40px)}
+.grupo{display:grid;gap:8px;min-width:0;align-content:start}
+.grupo > label,.grupo > legend,.rotulo{font-size:14px;font-weight:600}
+.grupo fieldset,.grupo-campo{border:0;margin:0;padding:0;min-width:0}
+.duas{display:grid;gap:22px}
+.opcoes-ocasiao{display:grid;gap:10px}
+.opcao-ocasiao{position:relative}
+.opcao-ocasiao input{position:absolute;opacity:0;width:1px;height:1px}
+.opcao-ocasiao label{display:block;height:100%;padding:16px 18px;border-radius:16px;border:1px solid var(--crepom);background:var(--linho);cursor:pointer;transition:border-color .2s, background-color .2s, box-shadow .2s}
+.opcao-ocasiao label strong{display:block;font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.1}
+.opcao-ocasiao label span{display:block;margin-top:4px;font-size:13.5px;color:var(--cacau-suave);line-height:1.45}
+.opcao-ocasiao input:checked + label{border-color:var(--cacau);background:#fff;box-shadow:0 0 0 1px var(--cacau)}
+.opcao-ocasiao input:focus-visible + label{outline:2px solid var(--cacau);outline-offset:3px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-height:52px;padding:13px 16px;border-radius:12px;border:1px solid var(--crepom-escuro);background:#fff;font-size:16px;line-height:1.4;transition:border-color .2s, box-shadow .2s;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233B332E' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cacau);box-shadow:0 0 0 3px rgba(59,51,46,.12)}
+[aria-invalid="true"]{border-color:var(--erro)!important}
+.ajuda{font-size:13.5px;color:var(--cacau-suave);line-height:1.55}
+.erro-campo{font-size:13.5px;color:var(--erro);font-weight:500;line-height:1.5}
+.erro-campo:empty{display:none}
+.botao-texto{border:0;background:none;padding:0;cursor:pointer;font-size:13.5px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--crepom-escuro);color:var(--cacau);justify-self:start}
+.convidados{display:none;gap:8px;padding:14px;border-radius:12px;background:var(--linho)}
+.convidados.aberto{display:grid}
+.segmentado{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.segmentado input{position:absolute;opacity:0;width:1px;height:1px}
+.segmentado label{display:block;text-align:center;padding:12px 10px;border-radius:12px;border:1px solid var(--crepom);background:var(--linho);cursor:pointer;font-size:14px;line-height:1.35;transition:border-color .2s, background-color .2s}
+.segmentado label b{display:block;font-weight:600}
+.segmentado input:checked + label{border-color:var(--cacau);background:#fff;box-shadow:0 0 0 1px var(--cacau)}
+.segmentado input:focus-visible + label{outline:2px solid var(--cacau);outline-offset:3px}
+.cores-resumo{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;border:1px dashed var(--crepom-escuro);background:var(--linho);font-size:14.5px}
+.cores-resumo .mini{width:30px;height:30px}
+.cores-resumo .mini::after{left:11px;width:8px}
+.cores-resumo p{flex:1;line-height:1.45}
+.cores-resumo .acoes-cor{display:flex;gap:14px;flex-wrap:wrap}
+.fechamento{display:grid;gap:16px}
+.estimativa{border-radius:26px;background:var(--noz);color:var(--linho);padding:28px}
+.estimativa h3{font-family:var(--sans);font-size:14px;font-weight:600;color:#D9CBBE;letter-spacing:.01em}
+.estimativa .conta{margin-top:10px;font-size:15px;color:#D9CBBE}
+.estimativa .total{margin-top:6px;font-family:var(--serif);font-size:48px;line-height:1;font-weight:500}
+.estimativa .sinal{margin-top:18px;padding-top:16px;border-top:1px solid rgba(214,194,176,.25);font-size:15px}
+.estimativa .sinal b{font-weight:600}
+.estimativa small{display:block;margin-top:10px;font-size:13px;color:#BFAE9F;line-height:1.55}
+.estimativa .vazio{margin-top:10px;font-size:15px;color:#D9CBBE}
+.aviso-data{font-size:13.5px;line-height:1.55;padding:10px 12px;border-radius:10px;background:#F3E6D9;color:var(--cacau)}
+.aviso-data:empty{display:none}
+.enviar{width:100%;min-height:58px;font-size:16px}
+.privacidade{font-size:13px;color:var(--cacau-suave);line-height:1.55;text-align:center}
+.enviado{font-size:14px;line-height:1.55;padding:12px 14px;border-radius:12px;background:#E8EFE2;color:#2F3B26}
+.enviado[hidden]{display:none}
+
+/* Dúvidas */
+.duvidas .envolve{display:grid;gap:36px}
+.duvida-extra{margin-top:18px;font-size:15.5px;color:var(--cacau-suave);max-width:34ch}
+.duvida-whats{margin-top:10px;font-size:15px}
+.perguntas{border-top:1px solid var(--crepom)}
+.perguntas details{border-bottom:1px solid var(--crepom)}
+.perguntas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:600;font-size:16px;line-height:1.45}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary::after{content:"";flex:none;width:12px;height:12px;margin-top:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .25s ease}
+.perguntas details[open] summary::after{transform:rotate(-135deg);margin-top:10px}
+.perguntas details p{padding:0 0 22px;font-size:15.5px;color:var(--cacau-suave);max-width:64ch}
+
+/* Rodapé */
+.rodape{background:var(--noz);color:#D9CBBE;padding:64px 0 120px;font-size:14px}
+.rodape .envolve{display:grid;gap:30px}
+.rodape img{width:150px}
+.rodape p{line-height:1.7}
+.rodape a:not(.botao){color:var(--linho)}
+.rodape .chamada h2{color:var(--linho);font-size:clamp(30px, 3.6vw, 42px);max-width:18ch}
+.rodape .chamada .botao{margin-top:22px}
+
+/* Barra fixa no celular */
+.barra-fixa{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(246,243,239,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(203,182,164,.6);display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .3s ease}
+.barra-fixa.mostrar{transform:none}
+.barra-fixa p{font-size:13px;line-height:1.35;color:var(--cacau-suave)}
+.barra-fixa p b{display:block;font-family:var(--serif);font-size:22px;font-weight:500;color:var(--cacau)}
+.barra-fixa .botao{min-height:48px;padding:12px 22px}
+
+/* Celular: vitrine presa no alto enquanto a pessoa escolhe as cores */
+@media (max-width:899px){
+  .so-tela-grande{display:none}
+  .escolha-ocasiao{gap:10px;margin-bottom:22px}
+  .escolha-ocasiao > span{font-size:13.5px}
+  .alternador button{padding:8px 14px}
+  .vitrine{position:sticky;top:68px;z-index:5;padding:14px 12px 0;border-radius:22px;box-shadow:0 0 0 20px var(--noz), 0 30px 24px -6px var(--noz)}
+  .abertura .linha-fina{margin-top:16px}
+  .preco{margin-top:22px}
+  .acoes{margin-top:20px}
+  .vitrine svg{max-height:190px;margin-inline:auto}
+  .legenda-vitrine{padding:10px 14px 12px;font-size:13px}
+  #selo-preferida{display:none}
+  .sugestoes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:2px 20px 4px;scroll-snap-type:x proximity}
+  .sugestoes::-webkit-scrollbar{display:none}
+  .sugestao{flex:none;scroll-snap-align:start}
+  .amostras{gap:8px}
+  .amostra label{width:36px;height:36px}
+  .controles{gap:26px}
+}
+
+/* Telas maiores */
+@media (min-width:640px){
+  .duas{grid-template-columns:1fr 1fr}
+  .opcoes-ocasiao{grid-template-columns:1fr 1fr}
+  .confianca ul{grid-template-columns:repeat(3, auto);justify-content:start;gap:12px 32px}
+}
+@media (min-width:900px){
+  body{font-size:16.5px}
+  .abertura .envolve{grid-template-columns:1.08fr .92fr;gap:64px}
+  .confianca .envolve{grid-template-columns:1fr auto;align-items:center;gap:40px}
+  .confianca ul{grid-template-columns:1fr}
+  .doce .envolve{grid-template-columns:.9fr 1.1fr;gap:80px}
+  .cores-grade{grid-template-columns:1.1fr .9fr;gap:56px}
+  .vitrine{position:sticky;top:96px}
+  .ocasioes-grade{grid-template-columns:repeat(3, 1fr);gap:40px}
+  .passos ol{grid-template-columns:repeat(4, 1fr);gap:28px}
+  .passos li{padding-left:0;padding-top:66px}
+  .passos li::before{top:0}
+  .passos ol::before{left:44px;right:calc(25% - 10px);top:21px;bottom:auto;width:auto;height:2px}
+  .degustacao .envolve{grid-template-columns:1fr 1fr;gap:80px}
+  .depoimentos-lista{grid-auto-flow:row;grid-template-columns:repeat(3, 1fr);overflow:visible}
+  .dica-rolar{display:none}
+  .formulario{grid-template-columns:minmax(0, 1.45fr) minmax(300px, .8fr);gap:32px}
+  .fechamento{position:sticky;top:96px}
+  .duvidas .envolve{grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+  .rodape{padding-bottom:64px}
+  .rodape .envolve{grid-template-columns:1.3fr 1fr 1fr;align-items:start}
+  .barra-fixa{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M62532ZT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Desenho do bem-casado embrulhado (papel crepom + fita de cetim), usado na vitrine de cores -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="crepom" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.75 0.035" numOctaves="3" seed="7" result="ruido"/>
+    <feColorMatrix in="ruido" type="saturate" values="0" result="cinza"/>
+    <feComponentTransfer in="cinza" result="vinco">
+      <feFuncR type="linear" slope="0.5" intercept="0.72"/>
+      <feFuncG type="linear" slope="0.5" intercept="0.72"/>
+      <feFuncB type="linear" slope="0.5" intercept="0.72"/>
+    </feComponentTransfer>
+    <feBlend in="SourceGraphic" in2="vinco" mode="multiply" result="papel"/>
+    <feComposite in="papel" in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="desfoque" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+  <linearGradient id="g-frente" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".30"/>
+  </linearGradient>
+  <linearGradient id="g-lados" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity=".26"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/>
+  </linearGradient>
+  <linearGradient id="g-topo" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".10"/>
+  </linearGradient>
+  <linearGradient id="g-cetim" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity=".30"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/><stop offset=".48" stop-color="#fff" stop-opacity=".42"/><stop offset=".62" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#000" stop-opacity=".34"/>
+  </linearGradient>
+  <linearGradient id="g-laco" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".40"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/>
+  </linearGradient>
+  <linearGradient id="g-madeira" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5A4231"/><stop offset=".12" stop-color="#3E2C20"/><stop offset="1" stop-color="#22170F"/>
+  </linearGradient>
+  <g id="bem-casado">
+    <ellipse cx="100" cy="173" rx="80" ry="7" fill="#000" opacity=".5" filter="url(#desfoque)"/>
+    <g filter="url(#crepom)">
+      <path class="p" d="M44 52 Q100 44 156 52 Q166 58 172 72 Q100 81 28 72 Q34 58 44 52Z"/>
+      <path class="p" d="M28 72 Q100 81 172 72 Q177 122 168 168 Q100 177 32 168 Q23 122 28 72Z"/>
+    </g>
+    <path d="M44 52 Q100 44 156 52 Q166 58 172 72 Q100 81 28 72 Q34 58 44 52Z" fill="url(#g-topo)"/>
+    <path d="M28 72 Q100 81 172 72 Q177 122 168 168 Q100 177 32 168 Q23 122 28 72Z" fill="url(#g-frente)"/>
+    <path d="M28 72 Q100 81 172 72 Q177 122 168 168 Q100 177 32 168 Q23 122 28 72Z" fill="url(#g-lados)"/>
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#000" stroke-opacity=".14" stroke-width="1.3">
+        <path d="M38 86 Q56 112 50 160"/><path d="M160 84 Q146 118 156 160"/><path d="M62 80 Q70 100 67 118"/><path d="M134 80 Q131 96 138 112"/><path d="M34 72 Q48 62 72 57"/><path d="M166 72 Q150 61 128 56"/>
+      </g>
+      <g stroke="#fff" stroke-opacity=".18" stroke-width="1"><path d="M41 88 Q59 113 53 158"/><path d="M65 82 Q73 101 70 116"/></g>
+    </g>
+    <path class="f" d="M91 77 Q100 78 109 77 L110 176 Q100 177 90 176Z"/>
+    <path d="M91 77 Q100 78 109 77 L110 176 Q100 177 90 176Z" fill="url(#g-cetim)"/>
+    <path class="f" d="M94 52 L106 52 L109 77 Q100 78 91 77Z"/>
+    <path d="M94 52 L106 52 L109 77 Q100 78 91 77Z" fill="url(#g-cetim)"/>
+    <path d="M94 52 L106 52 L109 77 Q100 78 91 77Z" fill="#fff" opacity=".10"/>
+    <path class="f" d="M97 60 L84 77 L90 79 L100 64Z"/><path d="M97 60 L84 77 L90 79 L100 64Z" fill="#000" opacity=".20"/>
+    <path class="f" d="M103 60 L118 75 L112 78 L100 64Z"/><path d="M103 60 L118 75 L112 78 L100 64Z" fill="#000" opacity=".12"/>
+    <path class="f" d="M95 57.5 C86 48 72 47 71 51.5 C70 56 83 58 95 58.5Z"/><path d="M95 57.5 C86 48 72 47 71 51.5 C70 56 83 58 95 58.5Z" fill="#000" opacity=".42"/>
+    <path class="f" fill-rule="evenodd" d="M99 58 C88 42 66 40 64 50 C62 60 84 63 99 60Z M95 57.5 C86 48 72 47 71 51.5 C70 56 83 58 95 58.5Z"/>
+    <path fill-rule="evenodd" d="M99 58 C88 42 66 40 64 50 C62 60 84 63 99 60Z M95 57.5 C86 48 72 47 71 51.5 C70 56 83 58 95 58.5Z" fill="url(#g-laco)"/>
+    <path class="f" d="M105 57.5 C114 48 128 47 129 51.5 C130 56 117 58 105 58.5Z"/><path d="M105 57.5 C114 48 128 47 129 51.5 C130 56 117 58 105 58.5Z" fill="#000" opacity=".42"/>
+    <path class="f" fill-rule="evenodd" d="M101 58 C112 42 134 40 136 50 C138 60 116 63 101 60Z M105 57.5 C114 48 128 47 129 51.5 C130 56 117 58 105 58.5Z"/>
+    <path fill-rule="evenodd" d="M101 58 C112 42 134 40 136 50 C138 60 116 63 101 60Z M105 57.5 C114 48 128 47 129 51.5 C130 56 117 58 105 58.5Z" fill="url(#g-laco)"/>
+    <rect class="f" x="95" y="54" width="10" height="9" rx="3.5"/>
+    <rect x="96.5" y="55" width="7" height="3" rx="1.5" fill="#fff" opacity=".35"/>
+  </g>
+ </defs>
+</svg>
+
+<header class="topo" id="topo">
+  <div class="envolve">
+    <img src="img/logo-cacau.png" width="356" height="107" alt="Lilica Patisserie">
+    <a class="botao" href="#orcamento" data-rastro="topo">Pedir orçamento</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ABERTURA -->
+<section class="abertura" aria-labelledby="titulo-abertura">
+  <div class="envolve">
+    <div>
+      <div class="escolha-ocasiao">
+        <span id="rotulo-ocasiao">Para qual ocasião?</span>
+        <div class="alternador" role="group" aria-labelledby="rotulo-ocasiao">
+          <button type="button" data-ocasiao="casamento" aria-pressed="true">Bem-casado</button>
+          <button type="button" data-ocasiao="nascimento" aria-pressed="false">Bem-nascido</button>
+        </div>
+      </div>
+
+      <div class="variante" data-para="casamento">
+        <h1 id="titulo-abertura">Bem-casado de doce de leite, embrulhado à mão nas cores da sua festa</h1>
+        <p class="linha-fina">Massa de pão de ló fofinha, sem cheiro de ovo, recheio molhadinho e um açúcar bem fino por cima.<span class="so-tela-grande"> Feito artesanalmente no nosso ateliê da Chácara Inglesa, em São Paulo.</span></p>
+      </div>
+      <div class="variante" data-para="nascimento">
+        <h1>Bem-nascido para a chegada do bebê, pronto um dia depois do seu aviso</h1>
+        <p class="linha-fina">Você confirma a encomenda antes e, no dia em que for para a maternidade, é só nos avisar. No dia seguinte o bem-nascido está pronto para entrega, com o nome do bebê na tag se você quiser.</p>
+        <p class="mesmo-doce">É o nosso bem-casado de doce de leite, com o nome de quem acabou de chegar.</p>
+      </div>
+      <div class="variante" data-para="empresa">
+        <h1>Bem-casados para a sua empresa, com nota fiscal e contrato</h1>
+        <p class="linha-fina">Uma lembrança artesanal para clientes, equipes e eventos, embrulhada à mão nas cores da marca e com o logotipo na tag.</p>
+      </div>
+
+      <p class="preco"><strong>R$ 3,97</strong><span>a unidade, a partir de 50. Com tag personalizada, R$ 4,67.</span></p>
+      <div class="acoes">
+        <a class="botao" href="#orcamento" data-rastro="abertura">Pedir orçamento</a>
+        <a class="link-sublinhado" href="#degustacao">Provar antes, de graça</a>
+      </div>
+    </div>
+
+    <div class="arco">
+      <div class="variante" data-para="casamento">
+        <img src="img/vitrine-1280.webp" srcset="img/vitrine-720.webp 720w, img/vitrine-1280.webp 1280w" sizes="(min-width:900px) 46vw, 100vw" width="1280" height="852" fetchpriority="high" alt="Bem-casados embrulhados em papel branco e em papel verde, com fita de cetim, arrumados nas prateleiras de uma cristaleira de madeira entre flores brancas" style="object-position:48% 50%">
+      </div>
+      <div class="variante" data-para="nascimento">
+        <img src="img/bem-nascido-950.webp" srcset="img/bem-nascido-560.webp 560w, img/bem-nascido-950.webp 950w" sizes="(min-width:900px) 46vw, 100vw" width="950" height="953" loading="lazy" alt="Bem-nascidos em papel crepom claro amarrados com barbante e uma tag redonda escrita Kauê chegou">
+      </div>
+      <div class="variante" data-para="empresa">
+        <img src="img/empresa-900.webp" srcset="img/empresa-520.webp 520w, img/empresa-900.webp 900w" sizes="(min-width:900px) 46vw, 100vw" width="900" height="1600" loading="lazy" alt="Bem-casado em papel roxo com tag de empresa, segurado num evento corporativo" style="object-position:50% 62%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIANÇA -->
+<section class="confianca" aria-label="Por que confiar">
+  <div class="envolve">
+    <blockquote>Em 2026, mais de 15 mil bem-casados saíram embrulhados à mão do nosso ateliê, em 137 encomendas.</blockquote>
+    <ul>
+      <li>Contrato e nota fiscal na confirmação</li>
+      <li>Entrega via Uber ou retirada no ateliê</li>
+      <li>Degustação grátis aos sábados</li>
+    </ul>
+  </div>
+</section>
+
+<!-- O DOCE -->
+<section class="secao doce" id="o-doce" aria-labelledby="titulo-doce">
+  <div class="envolve">
+    <figure>
+      <img src="img/servidos-852.webp" srcset="img/servidos-520.webp 520w, img/servidos-852.webp 852w" sizes="(min-width:900px) 40vw, 100vw" width="852" height="1007" loading="lazy" alt="Cristaleira de madeira ao ar livre com bem-casados verdes e brancos expostos nas prateleiras">
+    </figure>
+    <div>
+      <h2 id="titulo-doce">Fofinho, molhadinho e sem cheiro de ovo</h2>
+      <p class="texto-largo">O nosso é o bem-casado tradicional: dois discos de pão de ló com um toque leve de baunilha, unidos por um doce de leite de sabor marcante e polvilhados com um açúcar bem fino, de textura diferente. Cada um é embrulhado à mão em papel crepom e amarrado com fita de cetim.</p>
+      <dl class="ficha">
+        <div><dt>Sabor</dt><dd>Doce de leite, com massa de pão de ló</dd></div>
+        <div><dt>Tamanho</dt><dd>5 × 5 cm, o tamanho clássico de lembrancinha</dd></div>
+        <div><dt>Validade</dt><dd>4 dias fora da geladeira e 10 dias na geladeira</dd></div>
+        <div><dt>Ponto ideal</dt><dd>1 dia depois de receber, por isso entregamos de preferência na véspera</dd></div>
+        <div><dt>Embalagem</dt><dd>Papel crepom e fita de cetim nº 1, nas cores que você escolher</dd></div>
+      </dl>
+      <p class="um-sabor">Fazemos um sabor só, de propósito: é nele que colocamos toda a técnica. Quem prova entende por que não mudamos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CORES -->
+<section class="secao escuro cores" id="cores" aria-labelledby="titulo-cores">
+  <div class="envolve">
+    <h2 id="titulo-cores">Escolha o papel e a fita</h2>
+    <p class="introducao">Normalmente o papel fica neutro, branco ou champanhe, e a fita traz a cor da festa. Dá para misturar cores no mesmo pedido, e o que você escolher aqui já vai junto no orçamento.</p>
+
+    <div class="cores-grade">
+      <div class="vitrine" id="vitrine" style="--papel:#E6D5B8;--fita:#7B7F4B">
+        <svg viewBox="-10 -30 320 240" role="img" aria-labelledby="legenda-vitrine-texto">
+          <rect x="-10" y="192" width="320" height="18" fill="url(#g-madeira)"/>
+          <rect x="-10" y="192" width="320" height="1.5" fill="#7A5C45" opacity=".6"/>
+          <g class="cai"><use href="#bem-casado" transform="translate(2,62) scale(.75)"/></g>
+          <g class="cai c2"><use href="#bem-casado" transform="translate(148,62) scale(.75)"/></g>
+          <g class="cai c3"><use href="#bem-casado" transform="translate(75,-16) scale(.75)"/></g>
+          <g class="etiqueta">
+            <path d="M154 30 C166 36 176 46 181 60" fill="none" stroke="#C9B49B" stroke-width="1.2"/>
+            <circle cx="185" cy="72" r="14" fill="#F4EEE6" stroke="#CBB6A4" stroke-width="1"/>
+            <circle cx="185" cy="59.5" r="1.6" fill="#8C786A"/>
+            <text id="texto-tag" x="185" y="75.5" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="9.5" fill="#3B332E">J &amp; P</text>
+          </g>
+        </svg>
+        <div class="legenda-vitrine">
+          <span id="legenda-vitrine-texto">Papel <strong data-nome="papel">champanhe</strong> e fita <strong data-nome="fita">verde oliva</strong></span>
+          <span id="selo-preferida">a combinação mais pedida de 2026</span>
+        </div>
+      </div>
+
+      <div class="controles">
+        <div>
+          <h3>As mais pedidas em 2026</h3>
+          <div class="sugestoes" id="sugestoes"></div>
+        </div>
+        <fieldset>
+          <legend>Papel crepom: <span data-nome="papel">champanhe</span></legend>
+          <div class="amostras" id="amostras-papel"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Fita de cetim: <span data-nome="fita">verde oliva</span></legend>
+          <div class="amostras" id="amostras-fita"></div>
+        </fieldset>
+        <label class="interruptor">
+          <input type="checkbox" id="tag-vitrine">
+          <span class="trilho" aria-hidden="true"></span>
+          <span><strong>Tag personalizada, + R$ 0,70</strong><small>Nomes, data, uma frase ou o logotipo. Depois da confirmação, a equipe monta 3 opções de arte para você escolher.</small></span>
+        </label>
+        <div>
+          <button type="button" class="botao botao-claro" id="usar-cores">Usar estas cores no orçamento</button>
+        </div>
+        <p class="aviso-cor">As cores na tela são aproximadas. Se você tem um tom específico, mande uma foto no WhatsApp e a equipe busca o mais próximo. Papel dourado ou prata também existe, a R$ 4,67 a unidade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OCASIÕES -->
+<section class="secao ocasioes" id="ocasioes" aria-labelledby="titulo-ocasioes">
+  <div class="envolve">
+    <h2 id="titulo-ocasioes">O mesmo doce, do casamento à maternidade</h2>
+    <div class="ocasioes-grade">
+      <article class="ocasiao ocasiao-casamento">
+        <figure><img src="img/verdes-520.webp" srcset="img/verdes-520.webp 520w, img/verdes-852.webp 852w" sizes="(min-width:900px) 30vw, 100vw" width="852" height="1280" loading="lazy" alt="Pirâmide de bem-casados em papel verde com fita clara numa prateleira de madeira" style="object-position:50% 68%"></figure>
+        <h3>Casamento, noivado e bodas</h3>
+        <p>Os dois discos unidos pelo recheio simbolizam a união do casal. A casa recomenda 2 bem-casados por convidado e entrega no salão, no buffet ou em casa, de preferência na véspera, quando ele está no ponto.</p>
+        <p class="nota">Para 100 convidados, o ideal são 200 bem-casados.</p>
+      </article>
+      <article class="ocasiao ocasiao-nascimento">
+        <figure><img src="img/bem-nascido-560.webp" srcset="img/bem-nascido-560.webp 560w, img/bem-nascido-950.webp 950w" sizes="(min-width:900px) 30vw, 100vw" width="950" height="953" loading="lazy" alt="Bem-nascidos embrulhados em papel claro com tag redonda personalizada com o nome do bebê"></figure>
+        <h3>Nascimento: o bem-nascido</h3>
+        <p>O parto não tem hora marcada, então organizamos assim:</p>
+        <ol>
+          <li>Você deixa a encomenda confirmada com o sinal de 50%.</li>
+          <li>No dia em que for para a maternidade, você ou alguém da família nos avisa.</li>
+          <li>A produção leva 1 dia. No dia seguinte, o bem-nascido está pronto para entrega.</li>
+        </ol>
+        <p class="nota">Só precisa ter alguém para receber no endereço combinado, que pode ser a maternidade.</p>
+      </article>
+      <article class="ocasiao ocasiao-empresa">
+        <figure><img src="img/empresa-520.webp" srcset="img/empresa-520.webp 520w, img/empresa-900.webp 900w" sizes="(min-width:900px) 30vw, 100vw" width="900" height="1600" loading="lazy" alt="Bem-casado com tag de empresa num evento corporativo" style="object-position:50% 62%"></figure>
+        <h3>Empresas e eventos</h3>
+        <p>Lembrança para clientes, equipes e eventos, com a burocracia resolvida:</p>
+        <ul>
+          <li>Nota fiscal e contrato na confirmação</li>
+          <li>Tag com o logotipo da empresa</li>
+          <li>Papel e fita nas cores da marca</li>
+        </ul>
+        <p class="nota">CNPJ 50.904.840/0001-57.</p>
+      </article>
+    </div>
+    <p class="outras-ocasioes">Também fazemos para aniversário, batizado, chá de bebê, chá de panela e formatura. O doce é o mesmo, muda o nome e a cor do laço.</p>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="secao passos" id="como-funciona" aria-labelledby="titulo-passos">
+  <div class="envolve">
+    <h2 id="titulo-passos">Do orçamento à entrega</h2>
+    <ol>
+      <li><h3>Mande o pedido pelo formulário</h3><p>O WhatsApp abre com tudo escrito. Você recebe o orçamento por lá.</p></li>
+      <li><h3>Confirme com 50% de sinal</h3><p>Por Pix ou cartão de crédito. Contrato e nota fiscal saem nessa hora, se você precisar.</p></li>
+      <li><h3>Aprove a arte da tag</h3><p>Se escolheu tag, a equipe manda 3 opções de arte para você escolher uma.</p></li>
+      <li><h3>Receba na véspera</h3><p>Via Uber no endereço que você indicar, ou retire no ateliê. O restante e o frete são pagos na entrega.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- DEGUSTAÇÃO -->
+<section class="secao degustacao" id="degustacao" aria-labelledby="titulo-degustacao">
+  <div class="envolve">
+    <div>
+      <h2 id="titulo-degustacao">Prove antes de decidir</h2>
+      <p class="texto-largo">A degustação é grátis: 3 bem-casados para você provar com calma, com quem vai dividir a decisão.</p>
+      <ul class="detalhes-degustacao">
+        <li><b>Quando</b><span>Aos sábados, das 10h às 17h</span></li>
+        <li><b>Onde</b><span>No ateliê da Chácara Inglesa, em São Paulo</span></li>
+        <li><b>Longe?</b><span>Mande um motoboy ou Uber buscar por você</span></li>
+      </ul>
+      <button type="button" class="botao botao-whats" id="pedir-degustacao">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Agendar degustação
+      </button>
+    </div>
+    <figure><img src="img/prateleira-832.webp" width="832" height="375" loading="lazy" alt="Bem-casados em papel branco com fita verde oliva empilhados numa prateleira de madeira escura, ao lado de flores brancas"></figure>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="secao depoimentos" id="depoimentos" aria-labelledby="titulo-depoimentos">
+  <div class="envolve">
+    <h2 id="titulo-depoimentos">O que dizem as clientes</h2>
+    <ul class="depoimentos-lista">
+      <li><figure class="depoimento"><blockquote>“Que experiência incrível! Gente, não tem como se arrepender quando se investe em qualidade. Rodei São Paulo para conhecê-los e valeu cada segundo. Que capricho, que atendimento e que doce perfeito.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Amanda Alves</figcaption></figure></li>
+      <li><figure class="depoimento"><blockquote>“Fiz os doces do meu casamento com eles e super recomendo! Massa muito macia, não cheira ovo e o doce de leite é muito bom!! Nota mil.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Mariana Vagula</figcaption></figure></li>
+      <li><figure class="depoimento"><blockquote>“Foram super queridos desde a degustação até a entrega! O bem-casado é bem molhadinho e na medida certa do doce! Comprei para o meu casamento e não me arrependo.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Maria Karoline De Sousa Alencar</figcaption></figure></li>
+      <li><figure class="depoimento"><blockquote>“Precisei de bem casados de última hora. Fui super bem atendida desde o primeiro contato. Capricho na embalagem e no sabor, doce na medida certa e massa molhadinha.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Giovana Moraes</figcaption></figure></li>
+      <li><figure class="depoimento"><blockquote>“Encomendei 700 bem casados, que ficaram muito bonitos, bem embalados e deliciosos. Foi para o casamento da minha sobrinha e os bem casados foram muito elogiados.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Ana Piffer</figcaption></figure></li>
+      <li><figure class="depoimento"><blockquote>“Pensem em uns bem casados deliciosos, a apresentação então nem se fala, elegantíssima.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Jefferson Calli</figcaption></figure></li>
+    </ul>
+    <p class="dica-rolar">Deslize para ver mais.</p>
+  </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section class="secao orcamento" id="orcamento" aria-labelledby="titulo-orcamento">
+  <div class="envolve">
+    <h2 id="titulo-orcamento">Peça seu orçamento</h2>
+    <p class="introducao">Leva um minuto. Ao enviar, o WhatsApp abre com a mensagem pronta, é só mandar.</p>
+
+    <form class="formulario" id="formulario" novalidate>
+      <div class="campos">
+        <fieldset class="grupo grupo-campo">
+          <legend class="rotulo">O que você procura?</legend>
+          <div class="opcoes-ocasiao">
+            <div class="opcao-ocasiao">
+              <input type="radio" name="linha" id="linha-casado" value="casado" checked>
+              <label for="linha-casado"><strong>Bem-casado</strong><span>Casamento, noivado, bodas, aniversário ou empresa</span></label>
+            </div>
+            <div class="opcao-ocasiao">
+              <input type="radio" name="linha" id="linha-nascido" value="nascido">
+              <label for="linha-nascido"><strong>Bem-nascido</strong><span>Nascimento e maternidade, pronto 1 dia depois do aviso</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="grupo">
+          <label for="nome">Seu nome</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" required aria-describedby="erro-nome">
+          <p class="erro-campo" id="erro-nome" aria-live="polite"></p>
+        </div>
+
+        <div class="duas">
+          <div class="grupo">
+            <label for="tipo">Tipo de evento</label>
+            <select id="tipo" name="tipo"></select>
+          </div>
+          <div class="grupo">
+            <label for="quantidade">Quantidade</label>
+            <input type="number" id="quantidade" name="quantidade" inputmode="numeric" min="50" step="1" placeholder="Mínimo de 50" required aria-describedby="ajuda-quantidade erro-quantidade">
+            <p class="ajuda" id="ajuda-quantidade">A casa recomenda 2 por convidado.</p>
+            <button type="button" class="botao-texto" id="abrir-convidados" aria-expanded="false" aria-controls="convidados">Calcular pelo número de convidados</button>
+            <div class="convidados" id="convidados">
+              <label for="numero-convidados" class="rotulo">Quantos convidados?</label>
+              <input type="number" id="numero-convidados" inputmode="numeric" min="1" step="1">
+            </div>
+            <p class="erro-campo" id="erro-quantidade" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="grupo">
+          <label for="data" id="rotulo-data">Data do evento</label>
+          <input type="date" id="data" name="data" required aria-describedby="ajuda-data erro-data">
+          <p class="ajuda" id="ajuda-data" hidden>Pode ser a data aproximada. O bem-nascido fica pronto 1 dia depois do seu aviso.</p>
+          <p class="erro-campo" id="erro-data" aria-live="polite"></p>
+          <p class="aviso-data" id="aviso-data" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="grupo grupo-campo">
+          <legend class="rotulo">Tag personalizada</legend>
+          <div class="segmentado">
+            <input type="radio" name="tag" id="tag-nao" value="nao" checked>
+            <label for="tag-nao"><b>Sem tag</b>R$ 3,97 cada</label>
+            <input type="radio" name="tag" id="tag-sim" value="sim">
+            <label for="tag-sim"><b>Com tag</b>R$ 4,67 cada</label>
+          </div>
+        </fieldset>
+
+        <div class="grupo">
+          <span class="rotulo">Cores</span>
+          <div class="cores-resumo" id="cores-resumo"></div>
+        </div>
+
+        <div class="grupo">
+          <label for="observacoes">Observações <span class="suave">(opcional)</span></label>
+          <textarea id="observacoes" name="observacoes" placeholder="Paleta da festa, endereço de entrega, o que você quiser contar"></textarea>
+        </div>
+      </div>
+
+      <div class="fechamento">
+        <div class="estimativa" aria-live="polite" id="estimativa"></div>
+        <button type="submit" class="botao enviar botao-whats">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Enviar pelo WhatsApp
+        </button>
+        <p class="enviado" id="enviado" hidden>Abrimos o WhatsApp com a sua mensagem. Se não abriu, <a href="#" id="abrir-de-novo">toque aqui</a>.</p>
+        <p class="privacidade">Seus dados vão só para a conversa no WhatsApp. <a href="../politica-privacidade.html">Política de privacidade</a></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section class="secao duvidas" id="duvidas" aria-labelledby="titulo-duvidas">
+  <div class="envolve">
+    <div>
+      <h2 id="titulo-duvidas">Dúvidas frequentes</h2>
+      <p class="duvida-extra">Não encontrou o que queria saber? A equipe responde pelo WhatsApp.</p>
+      <button type="button" class="botao-texto duvida-whats" id="whats-duvidas">Perguntar no WhatsApp</button>
+    </div>
+    <div class="perguntas">
+      <details><summary>Quanto custa?</summary><p>R$ 3,97 a unidade sem tag e R$ 4,67 com tag personalizada ou com papel dourado ou prata. O valor é por unidade e não muda com a quantidade. O frete é calculado no dia da entrega, pelo endereço.</p></details>
+      <details><summary>Qual é o pedido mínimo?</summary><p>50 bem-casados. Para casamento, a casa recomenda 2 por convidado.</p></details>
+      <details><summary>Tem outros sabores?</summary><p>Não. Fazemos um sabor só, o tradicional de doce de leite, e colocamos nele toda a técnica. Se quiser ter certeza, prove na degustação grátis.</p></details>
+      <details><summary>Quanto tempo dura?</summary><p>4 dias fora da geladeira e 10 dias na geladeira. O ponto ideal é 1 dia depois de receber, por isso o melhor é receber na véspera do evento.</p></details>
+      <details><summary>Como funciona a entrega?</summary><p>Entregamos via Uber no endereço que você indicar: casa, salão, buffet ou maternidade. Precisa ter alguém para receber. O frete é pago na entrega, junto com o restante. Se preferir, retire no ateliê da Chácara Inglesa, sem frete. Para fora da cidade de São Paulo, consulte a equipe pelo WhatsApp.</p></details>
+      <details><summary>Como é o pagamento?</summary><p>Para confirmar, um sinal de 50% por Pix ou cartão de crédito. No cartão, a equipe manda um link e você escolhe o parcelamento; as taxas do cartão ficam por conta da cliente. Os outros 50% são pagos na entrega, com o frete.</p></details>
+      <details><summary>Vocês fazem contrato e nota fiscal?</summary><p>Sim, os dois, no momento da confirmação da encomenda. CNPJ 50.904.840/0001-57.</p></details>
+      <details><summary>Com quanta antecedência devo encomendar?</summary><p>O quanto antes, para garantir a sua data. Se faltar menos de 10 dias, a equipe confirma a agenda de produção antes de fechar.</p></details>
+      <details><summary>Consigo o tom exato da minha paleta?</summary><p>A equipe busca o tom mais próximo. Mande uma foto da cor no WhatsApp que ajuda muito. Também dá para misturar cores no mesmo pedido.</p></details>
+      <details><summary>Tem versão sem glúten ou sem lactose?</summary><p>Trabalhamos só com a receita tradicional, de pão de ló e doce de leite. Se houver alergia ou restrição alimentar, fale com a equipe antes de encomendar.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="envolve">
+    <div class="chamada">
+      <h2>Vamos embrulhar os da sua festa?</h2>
+      <a class="botao botao-claro" href="#orcamento" data-rastro="rodape">Pedir orçamento</a>
+    </div>
+    <div>
+      <img src="img/logo-claro.png" width="356" height="107" alt="Lilica Patisserie" loading="lazy">
+      <p style="margin-top:14px">Ateliê de bem-casados artesanais.<br>Rua Marcos Frankenthal, 151, Chácara Inglesa, São Paulo.<br>CNPJ 50.904.840/0001-57</p>
+    </div>
+    <div>
+      <p>WhatsApp: <button type="button" class="botao-texto" id="whats-rodape" style="color:var(--linho);font-size:14px">(11) 96190-4854</button><br>Instagram: @lilica.patisserie<br><a href="../politica-privacidade.html">Política de privacidade</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="barra-fixa" id="barra-fixa" aria-hidden="true">
+  <p><b>R$ 3,97</b>a unidade, a partir de 50</p>
+  <a class="botao" href="#orcamento" tabindex="-1" data-rastro="barra">Pedir orçamento</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var NUMERO = "5511961904854";
+  var MINIMO = 50;
+  var PRECO = { semTag: 3.97, comTag: 4.67 };
+
+  var PAPEIS = [
+    { id: "branco", nome: "branco", cor: "#F7F5F0" },
+    { id: "offwhite", nome: "off white", cor: "#EFE7D8" },
+    { id: "champanhe", nome: "champanhe", cor: "#E6D5B8" },
+    { id: "rosa-claro", nome: "rosa claro", cor: "#F0D7D2" },
+    { id: "rosa-bebe", nome: "rosa bebê", cor: "#F3C6CE" },
+    { id: "verde-oliva", nome: "verde oliva", cor: "#7D7F52" },
+    { id: "verde-musgo", nome: "verde musgo", cor: "#4C5838" },
+    { id: "azul-marinho", nome: "azul marinho", cor: "#25304A" }
+  ];
+  var FITAS = [
+    { id: "verde-oliva", nome: "verde oliva", cor: "#7B7F4B" },
+    { id: "rami", nome: "rami", cor: "#CDBB9A" },
+    { id: "rose-gold", nome: "rose gold", cor: "#C9978A" },
+    { id: "champanhe", nome: "champanhe", cor: "#D8C29E" },
+    { id: "azul-serenity", nome: "azul serenity", cor: "#93A9D1" },
+    { id: "azul-marinho", nome: "azul marinho", cor: "#1F2A44" },
+    { id: "rosa-bebe", nome: "rosa bebê", cor: "#EDB6C2" },
+    { id: "lilas", nome: "lilás", cor: "#B7A2CC" },
+    { id: "terracota", nome: "terracota", cor: "#B0654A" },
+    { id: "marsala", nome: "marsala", cor: "#7A2E3A" },
+    { id: "dourado", nome: "dourado", cor: "#C6A659" },
+    { id: "branco", nome: "branco", cor: "#F7F5F0" }
+  ];
+  // Dado real do histórico de pedidos de 2026, da mais pedida para a menos
+  var MAIS_PEDIDAS = [
+    ["champanhe", "verde-oliva"], ["branco", "rose-gold"], ["champanhe", "rami"], ["branco", "verde-oliva"],
+    ["branco", "azul-marinho"], ["champanhe", "champanhe"], ["branco", "azul-serenity"], ["branco", "rosa-bebe"]
+  ];
+  var TIPOS = {
+    casado: ["Casamento", "Noivado", "Bodas", "Aniversário", "Batizado", "Formatura", "Evento corporativo", "Outro"],
+    nascido: ["Nascimento", "Chá de bebê", "Batizado", "Outro"]
+  };
+  var TEXTO_TAG = { casamento: "J & P", nascimento: "Chegou!", empresa: "Logo" };
+
+  var raiz = document.documentElement;
+  var $ = function(id){ return document.getElementById(id); };
+  var porId = function(lista, id){ return lista.filter(function(x){ return x.id === id; })[0]; };
+  var reais = function(v){ return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
+  var empurrar = function(dados){ (window.dataLayer = window.dataLayer || []).push(dados); };
+
+  var estado = { ocasiao: raiz.getAttribute("data-ocasiao") || "casamento", papel: "champanhe", fita: "verde-oliva", tag: false, escolheuCores: false };
+
+  /* ---------- Topo e barra fixa ---------- */
+  var topo = $("topo");
+  window.addEventListener("scroll", function(){ topo.classList.toggle("rolou", window.scrollY > 8); }, { passive: true });
+
+  var barra = $("barra-fixa");
+  if ("IntersectionObserver" in window) {
+    var visiveis = new Set();
+    var observador = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){ e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target); });
+      var mostrar = visiveis.size === 0;
+      barra.classList.toggle("mostrar", mostrar);
+      barra.setAttribute("aria-hidden", mostrar ? "false" : "true");
+      barra.querySelector("a").tabIndex = mostrar ? 0 : -1;
+    }, { threshold: 0 });
+    observador.observe(document.querySelector(".abertura"));
+    observador.observe($("orcamento"));
+    observador.observe(document.querySelector(".rodape"));
+
+    var vitrine = $("vitrine");
+    new IntersectionObserver(function(entradas, obs){
+      if (entradas[0].isIntersecting) { vitrine.classList.add("visivel"); obs.disconnect(); }
+    }, { threshold: 0.35 }).observe(vitrine);
+  } else {
+    $("vitrine").classList.add("visivel");
+  }
+
+  /* ---------- Ocasião ---------- */
+  var botoesOcasiao = document.querySelectorAll(".alternador button");
+  function aplicarOcasiao(ocasiao, origem){
+    estado.ocasiao = ocasiao;
+    raiz.setAttribute("data-ocasiao", ocasiao);
+    botoesOcasiao.forEach(function(b){
+      var ativo = b.getAttribute("data-ocasiao") === (ocasiao === "empresa" ? "casamento" : ocasiao);
+      b.setAttribute("aria-pressed", ativo ? "true" : "false");
+    });
+    if (origem !== "formulario") {
+      var linha = ocasiao === "nascimento" ? "nascido" : "casado";
+      $("linha-" + linha).checked = true;
+      montarTipos(linha, ocasiao === "empresa" ? "Evento corporativo" : null);
+    }
+    $("texto-tag").textContent = TEXTO_TAG[ocasiao];
+    montarSugestoes();
+    ajustarData();
+    atualizarEstimativa();
+  }
+  botoesOcasiao.forEach(function(b){
+    b.addEventListener("click", function(){
+      aplicarOcasiao(b.getAttribute("data-ocasiao"));
+      empurrar({ event: "ocasiao_escolhida", pagina: "bem-casados", ocasiao: estado.ocasiao });
+    });
+  });
+
+  /* ---------- Vitrine de cores ---------- */
+  function amostras(lista, grupo, caixa){
+    var el = $(caixa);
+    lista.forEach(function(item){
+      var d = document.createElement("div");
+      d.className = "amostra";
+      var id = grupo + "-" + item.id;
+      d.innerHTML = '<input type="radio" name="' + grupo + '" id="' + id + '" value="' + item.id + '"><label for="' + id + '" style="--c:' + item.cor + '" title="' + item.nome + '"><span class="so-leitor">' + item.nome + '</span></label>';
+      el.appendChild(d);
+      d.querySelector("input").addEventListener("change", function(){
+        estado[grupo] = item.id;
+        estado.escolheuCores = true;
+        desenharCores();
+        empurrar({ event: "cor_escolhida", pagina: "bem-casados", tipo: grupo, cor: item.nome });
+      });
+    });
+  }
+  amostras(PAPEIS, "papel", "amostras-papel");
+  amostras(FITAS, "fita", "amostras-fita");
+
+  function montarSugestoes(){
+    var el = $("sugestoes");
+    var lista = MAIS_PEDIDAS.slice();
+    if (estado.ocasiao === "nascimento") {
+      // Papel branco com fita rosa bebê aparece bastante em bem-nascido
+      lista.sort(function(a, b){ return (b[1] === "rosa-bebe" || b[1] === "azul-serenity") - (a[1] === "rosa-bebe" || a[1] === "azul-serenity"); });
+    }
+    el.innerHTML = "";
+    lista.forEach(function(par){
+      var p = porId(PAPEIS, par[0]), f = porId(FITAS, par[1]);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "sugestao";
+      b.setAttribute("data-par", par.join("|"));
+      b.innerHTML = '<span class="mini" style="background:' + p.cor + ';--f:' + f.cor + '" aria-hidden="true"></span>' + cap(p.nome) + " e " + f.nome;
+      b.addEventListener("click", function(){
+        estado.papel = par[0]; estado.fita = par[1]; estado.escolheuCores = true;
+        desenharCores();
+        empurrar({ event: "cor_escolhida", pagina: "bem-casados", tipo: "sugestao", cor: p.nome + " e " + f.nome });
+      });
+      el.appendChild(b);
+    });
+    marcarSugestao();
+  }
+  function cap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
+  function marcarSugestao(){
+    document.querySelectorAll(".sugestao").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-par") === estado.papel + "|" + estado.fita ? "true" : "false");
+    });
+  }
+
+  function desenharCores(){
+    var p = porId(PAPEIS, estado.papel), f = porId(FITAS, estado.fita);
+    var vitrine = $("vitrine");
+    vitrine.style.setProperty("--papel", p.cor);
+    vitrine.style.setProperty("--fita", f.cor);
+    vitrine.classList.toggle("com-tag", estado.tag);
+    // A cor da fita escolhida vira o detalhe de cor da página inteira (fitas, linhas e interruptores)
+    raiz.style.setProperty("--fita-escolhida", (f.id === "branco" || f.id === "champanhe" || f.id === "rami") ? "#A9906F" : f.cor);
+    document.querySelectorAll('[data-nome="papel"]').forEach(function(n){ n.textContent = p.nome; });
+    document.querySelectorAll('[data-nome="fita"]').forEach(function(n){ n.textContent = f.nome; });
+    $("papel-" + p.id).checked = true;
+    $("fita-" + f.id).checked = true;
+    $("tag-vitrine").checked = estado.tag;
+    $(estado.tag ? "tag-sim" : "tag-nao").checked = true;
+    var posicao = MAIS_PEDIDAS.map(function(x){ return x.join("|"); }).indexOf(p.id + "|" + f.id);
+    $("selo-preferida").textContent = posicao === 0 ? "a combinação mais pedida de 2026" : posicao > 0 ? "uma das mais pedidas de 2026" : "";
+    marcarSugestao();
+    desenharResumoCores();
+    atualizarEstimativa();
+  }
+
+  $("tag-vitrine").addEventListener("change", function(e){ estado.tag = e.target.checked; desenharCores(); });
+  $("usar-cores").addEventListener("click", function(){
+    estado.escolheuCores = true;
+    desenharCores();
+    empurrar({ event: "cores_no_orcamento", pagina: "bem-casados" });
+    $("orcamento").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    setTimeout(function(){ $("nome").focus({ preventScroll: true }); }, 600);
+  });
+
+  function desenharResumoCores(){
+    var el = $("cores-resumo");
+    if (!estado.escolheuCores) {
+      el.innerHTML = '<p>Escolha agora ou decida depois na conversa.</p><div class="acoes-cor"><a class="botao-texto" href="#cores">Escolher cores</a></div>';
+      return;
+    }
+    var p = porId(PAPEIS, estado.papel), f = porId(FITAS, estado.fita);
+    el.innerHTML = '<span class="mini" style="background:' + p.cor + ';--f:' + f.cor + '" aria-hidden="true"></span><p>Papel ' + p.nome + ' e fita ' + f.nome + '</p><div class="acoes-cor"><a class="botao-texto" href="#cores">Trocar</a><button type="button" class="botao-texto" id="tirar-cores">Decidir depois</button></div>';
+    $("tirar-cores").addEventListener("click", function(){ estado.escolheuCores = false; desenharResumoCores(); });
+  }
+
+  /* ---------- Formulário ---------- */
+  var form = $("formulario");
+  var campoQtd = $("quantidade"), campoData = $("data"), campoTipo = $("tipo");
+
+  function montarTipos(linha, escolher){
+    var atual = escolher || campoTipo.value;
+    campoTipo.innerHTML = "";
+    TIPOS[linha].forEach(function(t){
+      var o = document.createElement("option");
+      o.textContent = t; o.value = t;
+      campoTipo.appendChild(o);
+    });
+    if (TIPOS[linha].indexOf(atual) >= 0) campoTipo.value = atual;
+    $("abrir-convidados").hidden = linha === "nascido";
+    if (linha === "nascido") { $("convidados").classList.remove("aberto"); $("abrir-convidados").setAttribute("aria-expanded", "false"); }
+  }
+
+  document.querySelectorAll('input[name="linha"]').forEach(function(r){
+    r.addEventListener("change", function(){
+      var nascido = r.value === "nascido";
+      montarTipos(r.value);
+      aplicarOcasiao(nascido ? "nascimento" : (campoTipo.value === "Evento corporativo" ? "empresa" : "casamento"), "formulario");
+    });
+  });
+  campoTipo.addEventListener("change", function(){
+    if (linhaAtual() === "casado") aplicarOcasiao(campoTipo.value === "Evento corporativo" ? "empresa" : "casamento", "formulario");
+  });
+  function linhaAtual(){ return $("linha-nascido").checked ? "nascido" : "casado"; }
+
+  document.querySelectorAll('input[name="tag"]').forEach(function(r){
+    r.addEventListener("change", function(){ estado.tag = r.value === "sim"; desenharCores(); });
+  });
+
+  $("abrir-convidados").addEventListener("click", function(){
+    var caixa = $("convidados"), aberto = caixa.classList.toggle("aberto");
+    this.setAttribute("aria-expanded", aberto ? "true" : "false");
+    if (aberto) $("numero-convidados").focus();
+  });
+  $("numero-convidados").addEventListener("input", function(){
+    var n = parseInt(this.value, 10);
+    if (n > 0) { campoQtd.value = Math.max(MINIMO, n * 2); limparErro(campoQtd, "erro-quantidade"); atualizarEstimativa(); }
+  });
+
+  function hojeISO(deslocamentoDias){
+    var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + (deslocamentoDias || 0));
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  campoData.min = hojeISO(0);
+
+  function ajustarData(){
+    var nascido = linhaAtual() === "nascido";
+    $("rotulo-data").textContent = nascido ? "Previsão do parto" : "Data do evento";
+    $("ajuda-data").hidden = !nascido;
+    avisarData();
+  }
+  function avisarData(){
+    var aviso = $("aviso-data");
+    aviso.textContent = "";
+    if (!campoData.value || linhaAtual() === "nascido") return;
+    var dias = Math.round((new Date(campoData.value + "T12:00:00") - new Date(hojeISO(0) + "T12:00:00")) / 86400000);
+    if (dias >= 0 && dias < 10) aviso.textContent = "Data próxima: a equipe confirma a agenda de produção antes de fechar. Vale enviar já.";
+  }
+  campoData.addEventListener("change", function(){ limparErro(campoData, "erro-data"); avisarData(); });
+  campoQtd.addEventListener("input", function(){ limparErro(campoQtd, "erro-quantidade"); atualizarEstimativa(); });
+  $("nome").addEventListener("input", function(){ limparErro(this, "erro-nome"); });
+
+  function atualizarEstimativa(){
+    var el = $("estimativa");
+    var q = parseInt(campoQtd.value, 10);
+    var palavra = linhaAtual() === "nascido" ? "bem-nascidos" : "bem-casados";
+    var unit = estado.tag ? PRECO.comTag : PRECO.semTag;
+    if (!(q >= MINIMO)) {
+      el.innerHTML = '<h3>Sua estimativa</h3><p class="vazio">' + (q > 0 ? "O pedido mínimo é de " + MINIMO + " " + palavra + "." : "Informe a quantidade para ver o valor.") + '</p><small>' + reais(PRECO.semTag) + ' cada sem tag, ' + reais(PRECO.comTag) + ' com tag.</small>';
+      return;
+    }
+    var total = Math.round(q * unit * 100) / 100;
+    var sinal = Math.round(total * 50) / 100;
+    el.innerHTML = '<h3>Sua estimativa</h3>' +
+      '<p class="conta">' + q + " " + palavra + (estado.tag ? " com tag" : "") + ", " + reais(unit) + ' cada</p>' +
+      '<p class="total">' + reais(total) + '</p>' +
+      '<p class="sinal">Para reservar a data: sinal de 50%, <b>' + reais(sinal) + '</b></p>' +
+      '<small>O restante é pago na entrega, com o frete calculado pelo endereço. Na retirada no ateliê não há frete.' + (q > 400 ? " Acima de 400 unidades, a equipe confirma a agenda de produção." : "") + '</small>';
+  }
+
+  function erro(campo, idErro, texto){
+    campo.setAttribute("aria-invalid", "true");
+    $(idErro).textContent = texto;
+  }
+  function limparErro(campo, idErro){
+    campo.removeAttribute("aria-invalid");
+    $(idErro).textContent = "";
+  }
+  function dataBR(iso){ var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+
+  function abrirWhatsApp(texto){
+    var url = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(texto);
+    var janela = window.open(url, "_blank");
+    if (!janela) window.location.href = url;
+    return url;
+  }
+  function comCodigo(mensagem){
+    var codigo = codigoDoAnuncio();
+    return codigo ? mensagem + "\n\nCódigo do orçamento: " + codigo : mensagem;
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nome = $("nome").value.trim();
+    var q = parseInt(campoQtd.value, 10);
+    var nascido = linhaAtual() === "nascido";
+    var palavra = nascido ? "bem-nascidos" : "bem-casados";
+    var primeiro = null;
+
+    if (!nome) { erro($("nome"), "erro-nome", "Escreva seu nome."); primeiro = primeiro || $("nome"); }
+    if (!(q >= MINIMO)) { erro(campoQtd, "erro-quantidade", q > 0 ? "O pedido mínimo é de " + MINIMO + " " + palavra + "." : "Informe a quantidade, a partir de " + MINIMO + "."); primeiro = primeiro || campoQtd; }
+    if (!campoData.value) { erro(campoData, "erro-data", nascido ? "Informe a previsão do parto, mesmo que aproximada." : "Informe a data do evento."); primeiro = primeiro || campoData; }
+    else if (campoData.value < hojeISO(0)) { erro(campoData, "erro-data", "Escolha uma data a partir de hoje."); primeiro = primeiro || campoData; }
+    if (primeiro) { primeiro.focus(); return; }
+
+    var tipo = campoTipo.value + (nascido && campoTipo.value === "Nascimento" ? " (bem-nascido)" : "");
+    var cores = estado.escolheuCores ? "papel " + porId(PAPEIS, estado.papel).nome + " e fita " + porId(FITAS, estado.fita).nome : "ainda vou escolher";
+    var obs = $("observacoes").value.trim();
+
+    var mensagem =
+      "Olá, gostaria de solicitar um orçamento para " + palavra + " ✨\n\n" +
+      "🙋 Nome: " + nome + "\n\n" +
+      "🎉 Tipo de evento: " + tipo + "\n\n" +
+      "🍰 Quantidade de " + palavra + ": " + q + "\n\n" +
+      "📅 " + (nascido ? "Previsão do parto" : "Data do evento") + ": " + dataBR(campoData.value) + "\n\n" +
+      "🏷️ Tag personalizada: " + (estado.tag ? "sim" : "não") + "\n\n" +
+      "🎀 Cores: " + cores +
+      (obs ? "\n\n📝 Observações:\n" + obs : "") +
+      "\n\nAguardo mais informações 💖";
+
+    var url = abrirWhatsApp(comCodigo(mensagem));
+    var aviso = $("enviado");
+    aviso.hidden = false;
+    $("abrir-de-novo").setAttribute("href", url);
+
+    var unit = estado.tag ? PRECO.comTag : PRECO.semTag;
+    // Evento próprio desta página (a home usa cta_conversion): não mexe na conversão da campanha atual
+    empurrar({ event: "orcamento_whatsapp", pagina: "bem-casados", ocasiao: nascido ? "nascimento" : estado.ocasiao, tipo_evento: campoTipo.value, quantidade: q, tag: estado.tag, valor_estimado: Math.round(q * unit * 100) / 100 });
+  });
+
+  $("pedir-degustacao").addEventListener("click", function(){
+    abrirWhatsApp(comCodigo("Olá! Vi a página de bem-casados e gostaria de agendar uma degustação grátis 🙂"));
+    empurrar({ event: "degustacao_whatsapp", pagina: "bem-casados", ocasiao: estado.ocasiao });
+  });
+  ["whats-rodape", "whats-duvidas"].forEach(function(id){
+    $(id).addEventListener("click", function(){
+      abrirWhatsApp(comCodigo("Olá! Vi a página de bem-casados e tenho uma dúvida."));
+      empurrar({ event: "whatsapp_direto", pagina: "bem-casados", origem: id });
+    });
+  });
+  document.querySelectorAll("[data-rastro]").forEach(function(a){
+    a.addEventListener("click", function(){ empurrar({ event: "ir_para_orcamento", pagina: "bem-casados", origem: a.getAttribute("data-rastro") }); });
+  });
+
+  /* ---------- Início ---------- */
+  montarTipos(estado.ocasiao === "nascimento" ? "nascido" : "casado", estado.ocasiao === "empresa" ? "Evento corporativo" : null);
+  aplicarOcasiao(estado.ocasiao, "inicio");
+  desenharCores();
+})();
+</script>
+</body>
+</html>
