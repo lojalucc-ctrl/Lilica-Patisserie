@@ -11,7 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bem-casados artesanais de doce de leite | Lilica Patisserie</title>
-<meta name="description" content="Bem-casado artesanal de doce de leite, embrulhado à mão nas cores da sua festa. R$ 3,97 a unidade, a partir de 50. Casamento, nascimento (bem-nascido) e empresas. Degustação grátis em São Paulo.">
+<meta name="description" content="Bem-casado artesanal de doce de leite, embrulhado à mão nas cores da sua festa. R$ 3,97 a unidade, pedido mínimo de 50. Bem-casados para casamento, bem-nascidos e bem-corporativos. Degustação grátis em São Paulo.">
 <!-- Página de teste para campanhas novas: fora do Google orgânico para não competir com a home -->
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#F6F3EF">
@@ -35,7 +35,7 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.docu
 (function(){
   try {
     var o = (new URLSearchParams(location.search).get('ocasiao') || '').toLowerCase();
-    var mapa = { nascimento: 'nascimento', 'bem-nascido': 'nascimento', bemnascido: 'nascimento', maternidade: 'nascimento', empresa: 'empresa', corporativo: 'empresa', casamento: 'casamento' };
+    var mapa = { nascimento: 'nascimento', 'bem-nascido': 'nascimento', bemnascido: 'nascimento', maternidade: 'nascimento', empresa: 'empresa', corporativo: 'empresa', corporativos: 'empresa', 'bem-corporativo': 'empresa', casamento: 'casamento', 'bem-casado': 'casamento' };
     if (mapa[o]) document.documentElement.setAttribute('data-ocasiao', mapa[o]);
   } catch (e) {}
 })();
@@ -99,9 +99,22 @@ function codigoDoAnuncio(){
   --largura:1160px;
   --respiro:clamp(72px, 10vw, 128px);
 }
+/* Cada ocasião tem o seu tom de cor (a marca, as fontes e o logo continuam os mesmos) */
+html[data-ocasiao="nascimento"]{
+  --linho:#F8F3F1; --linho-fundo:#F2E6E4; --papel-claro:#FCF9F8; --rendado:#EED9D8; --crepom:#DFC4C3; --crepom-escuro:#D2B3B2;
+  --noz:#2A1E21; --noz-clara:#36272B; --vitrine-luz:#4A3438; --vitrine-meio:#33252A;
+}
+html[data-ocasiao="empresa"]{
+  --linho:#F3F3F0; --linho-fundo:#E8E9E4; --papel-claro:#FAFAF8; --rendado:#DCDDD6; --crepom:#C9CBC2; --crepom-escuro:#B9BBB1;
+  --cacau:#2F3033; --cacau-suave:#5C5E64; --noz:#15191E; --noz-clara:#1F252C; --vitrine-luz:#2C3540; --vitrine-meio:#1D232A;
+}
+/* Conteúdo de uma ocasião só: some nas outras */
+html[data-ocasiao="casamento"] [data-so]:not([data-so~="casamento"]),
+html[data-ocasiao="nascimento"] [data-so]:not([data-so~="nascimento"]),
+html[data-ocasiao="empresa"] [data-so]:not([data-so~="empresa"]){display:none!important}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--linho);color:var(--cacau);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--linho);color:var(--cacau);transition:background-color .7s ease, color .7s ease;font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -128,6 +141,8 @@ p{margin:0}
 .link-sublinhado{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--crepom-escuro)}
 .link-sublinhado:hover{text-decoration-color:currentColor}
 
+.confianca,.passos,.depoimentos,.escuro,.rodape,.campos,.estimativa,.depoimento,.opcao-ocasiao label,.segmentado label,.cores-resumo,.alternador,.topo,.barra-fixa,.arco,.destaque figure,.doce figure,.degustacao figure{transition:background-color .7s ease, border-color .7s ease, color .7s ease}
+
 /* Topo */
 .topo{position:sticky;top:0;z-index:30;background:rgba(246,243,239,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s ease}
 .topo.rolou{border-bottom-color:rgba(203,182,164,.55)}
@@ -140,7 +155,7 @@ p{margin:0}
 .abertura .envolve{display:grid;gap:40px;align-items:center}
 .escolha-ocasiao{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:28px}
 .escolha-ocasiao > span{font-size:14px;color:var(--cacau-suave)}
-.alternador{display:inline-flex;padding:4px;border-radius:999px;background:var(--linho-fundo);border:1px solid rgba(203,182,164,.6)}
+.alternador{display:inline-flex;flex-wrap:wrap;padding:4px;border-radius:999px;background:var(--linho-fundo);border:1px solid var(--crepom)}
 .alternador button{border:0;background:transparent;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;color:var(--cacau-suave);transition:background-color .2s, color .2s}
 .alternador button[aria-pressed="true"]{background:var(--cacau);color:var(--linho)}
 .variante{display:none}
@@ -178,7 +193,6 @@ html[data-ocasiao="empresa"] .variante[data-para~="empresa"]{display:block}
 .ficha div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--crepom)}
 .ficha dt{font-weight:600;font-size:14px}
 .ficha dd{margin:0;font-size:15px;color:var(--cacau-suave)}
-.um-sabor{margin-top:28px;padding-left:18px;border-left:2px solid var(--fita-escolhida);font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.4;max-width:44ch;transition:border-color .4s ease}
 
 /* Monte a sua combinação (seção escura, como a prateleira das fotos) */
 .escuro{background:var(--noz);color:var(--linho)}
@@ -186,7 +200,7 @@ html[data-ocasiao="empresa"] .variante[data-para~="empresa"]{display:block}
 .cores .introducao{margin-top:18px;max-width:52ch;color:#D9CBBE;font-size:16px}
 .cores-grade{margin-top:48px;display:grid;gap:36px;align-items:start}
 .cores-grade > *{min-width:0}
-.vitrine{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%, #3A2A20 0%, #241913 55%, #1A120E 100%);padding:28px 18px 0}
+.vitrine{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%, var(--vitrine-luz, #3A2A20) 0%, var(--vitrine-meio, #241913) 55%, var(--noz) 100%);padding:28px 18px 0}
 .vitrine svg{display:block;width:100%;height:auto}
 .p{fill:var(--papel);transition:fill .45s ease}
 .f{fill:var(--fita);transition:fill .45s ease}
@@ -228,20 +242,22 @@ html[data-ocasiao="empresa"] .variante[data-para~="empresa"]{display:block}
 .interruptor small{display:block;font-size:14px;color:#D9CBBE;line-height:1.55;margin-top:2px}
 .aviso-cor{font-size:13px;color:#BFAE9F;line-height:1.6}
 
-/* Ocasiões */
-.ocasioes-grade{margin-top:52px;display:grid;gap:52px}
-.ocasiao{display:grid;gap:22px;align-content:start}
-.ocasiao figure{margin:0;border-radius:200px 200px 22px 22px;overflow:hidden;background:var(--rendado);aspect-ratio:4/4.4}
-.ocasiao figure img{width:100%;height:100%;object-fit:cover}
-.ocasiao p{font-size:15.5px;color:var(--cacau-suave)}
-.ocasiao ol{margin:4px 0 0;padding:0;list-style:none;counter-reset:passo;display:grid;gap:12px}
-.ocasiao ol li{counter-increment:passo;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15px}
-.ocasiao ol li::before{content:counter(passo);font-family:var(--serif);font-size:24px;line-height:1.05;color:var(--cacau)}
-.ocasiao ul{margin:4px 0 0;padding:0 0 0 18px;display:grid;gap:6px;font-size:15px}
-.nota{font-size:14px;color:var(--cacau-suave);border-top:1px solid var(--crepom);padding-top:12px}
-.outras-ocasioes{margin-top:44px;font-size:15px;color:var(--cacau-suave);max-width:70ch}
-html[data-ocasiao="nascimento"] .ocasiao-nascimento{order:-1}
-html[data-ocasiao="empresa"] .ocasiao-empresa{order:-1}
+/* Ocasiões: um bloco por ocasião */
+.destaque{display:grid;gap:36px;align-items:center}
+.destaque figure{margin:0;border-radius:220px 220px 24px 24px;overflow:hidden;background:var(--rendado);aspect-ratio:4/4.3}
+.destaque figure img{width:100%;height:100%;object-fit:cover}
+.destaque h2{max-width:16ch}
+.destaque .texto-largo{margin-top:18px;font-size:17px;color:var(--cacau-suave)}
+.lista-destaque{margin:26px 0 0;padding:0;list-style:none;display:grid;border-top:1px solid var(--crepom)}
+.lista-destaque li{padding:14px 0;border-bottom:1px solid var(--crepom);font-size:15.5px;color:var(--cacau-suave)}
+.lista-destaque b{color:var(--cacau);font-weight:600}
+.passos-nascimento{margin:22px 0 0;padding:0;list-style:none;counter-reset:passo;display:grid;gap:16px}
+.passos-nascimento li{counter-increment:passo;display:grid;grid-template-columns:40px 1fr;gap:12px;font-size:16px;align-items:baseline}
+.passos-nascimento li::before{content:counter(passo);font-family:var(--serif);font-size:30px;line-height:1;color:var(--cacau)}
+.nota{margin-top:20px;font-size:14px;color:var(--cacau-suave)}
+.outras-ocasioes{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;font-size:15px;color:var(--cacau-suave)}
+.trocar-ocasiao{border:1px solid var(--crepom-escuro);background:transparent;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:500;color:var(--cacau);cursor:pointer;transition:background-color .2s, border-color .2s}
+.trocar-ocasiao:hover{background:var(--papel-claro);border-color:var(--cacau)}
 
 /* Passos */
 .passos{background:var(--papel-claro);border-block:1px solid rgba(203,182,164,.45)}
@@ -354,14 +370,19 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cacau);b
 .barra-fixa.mostrar{transform:none}
 .barra-fixa p{font-size:13px;line-height:1.35;color:var(--cacau-suave)}
 .barra-fixa p b{display:block;font-family:var(--serif);font-size:22px;font-weight:500;color:var(--cacau)}
-.barra-fixa .botao{min-height:48px;padding:12px 22px}
+.barra-fixa .botao{min-height:48px;padding:12px 22px;white-space:nowrap}
 
 /* Celular: vitrine presa no alto enquanto a pessoa escolhe as cores */
 @media (max-width:899px){
   .so-tela-grande{display:none}
   .escolha-ocasiao{gap:10px;margin-bottom:22px}
   .escolha-ocasiao > span{font-size:13.5px}
-  .alternador button{padding:8px 14px}
+  /* três ocasiões lado a lado: "Bem-" em cima, o nome embaixo */
+  .alternador{display:grid;grid-template-columns:repeat(3, 1fr);width:100%;border-radius:18px;gap:2px}
+  .alternador button{padding:8px 4px;border-radius:14px;font-size:13.5px;line-height:1.2}
+  .alternador button span{display:block}
+  .alternador button span:first-child{font-size:11.5px;opacity:.75}
+  .escolha-ocasiao > span{width:100%}
   .vitrine{position:sticky;top:68px;z-index:5;padding:14px 12px 0;border-radius:22px;box-shadow:0 0 0 20px var(--noz), 0 30px 24px -6px var(--noz)}
   .abertura .linha-fina{margin-top:16px}
   .preco{margin-top:22px}
@@ -416,7 +437,7 @@ html.anima .revela img{transform:scale(1.14);transition:transform 2.2s var(--sua
 html.anima .revela.visivel{clip-path:inset(0 0 0 0 round var(--raio-revela, 24px))}
 html.anima .revela.visivel img{transform:scale(1)}
 .arco.revela{--raio-revela:999px 999px 28px 28px}
-.ocasiao figure.revela{--raio-revela:200px 200px 22px 22px}
+.destaque figure.revela{--raio-revela:220px 220px 24px 24px}
 /* Trocar a ocasião: a foto e o texto novos chegam com calma */
 html.anima .arco .variante{animation:chegar-foto 1s var(--suave)}
 html.anima .abertura .variante .linha-fina, html.anima .abertura .variante .mesmo-doce{animation:chegar-texto .9s var(--suave) both}
@@ -441,7 +462,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
 /* Telas maiores */
 @media (min-width:640px){
   .duas{grid-template-columns:1fr 1fr}
-  .opcoes-ocasiao{grid-template-columns:1fr 1fr}
+  .opcoes-ocasiao{grid-template-columns:repeat(3, 1fr)}
   .confianca ul{grid-template-columns:repeat(3, auto);justify-content:start;gap:12px 32px}
 }
 @media (min-width:900px){
@@ -452,7 +473,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
   .doce .envolve{grid-template-columns:.9fr 1.1fr;gap:80px}
   .cores-grade{grid-template-columns:1.1fr .9fr;gap:56px}
   .vitrine{position:sticky;top:96px}
-  .ocasioes-grade{grid-template-columns:repeat(3, 1fr);gap:40px}
+  .destaque{grid-template-columns:.85fr 1.15fr;gap:80px}
   .passos ol{grid-template-columns:repeat(4, 1fr);gap:28px}
   .passos li{padding-left:0;padding-top:66px}
   .passos li::before{top:0}
@@ -564,14 +585,15 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
       <div class="escolha-ocasiao">
         <span id="rotulo-ocasiao">Para qual ocasião?</span>
         <div class="alternador" role="group" aria-labelledby="rotulo-ocasiao">
-          <button type="button" data-ocasiao="casamento" aria-pressed="true">Bem-casado</button>
-          <button type="button" data-ocasiao="nascimento" aria-pressed="false">Bem-nascido</button>
+          <button type="button" data-ocasiao="casamento" aria-pressed="true"><span>Bem-</span><span>casados</span></button>
+          <button type="button" data-ocasiao="nascimento" aria-pressed="false"><span>Bem-</span><span>nascidos</span></button>
+          <button type="button" data-ocasiao="empresa" aria-pressed="false"><span>Bem-</span><span>corporativos</span></button>
         </div>
       </div>
 
       <div class="variante" data-para="casamento">
         <h1 id="titulo-abertura">Bem-casado de doce de leite, embrulhado à mão nas cores da sua festa</h1>
-        <p class="linha-fina">Massa de pão de ló fofinha, sem cheiro de ovo, recheio molhadinho e um açúcar bem fino por cima.<span class="so-tela-grande"> Feito artesanalmente no nosso ateliê da Chácara Inglesa, em São Paulo.</span></p>
+        <p class="linha-fina">Massa de pão de ló fofinha, sem cheiro de ovo, recheio molhadinho e um açúcar bem fino por cima.<span class="so-tela-grande"> O doce que os convidados levam para casa lembrando de vocês.</span></p>
       </div>
       <div class="variante" data-para="nascimento">
         <h1>Bem-nascido para a chegada do bebê, pronto um dia depois do seu aviso</h1>
@@ -579,11 +601,11 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
         <p class="mesmo-doce">É o nosso bem-casado de doce de leite, com o nome de quem acabou de chegar.</p>
       </div>
       <div class="variante" data-para="empresa">
-        <h1>Bem-casados para a sua empresa, com nota fiscal e contrato</h1>
-        <p class="linha-fina">Uma lembrança artesanal para clientes, equipes e eventos, embrulhada à mão nas cores da marca e com o logotipo na tag.</p>
+        <h1>Bem-corporativos com a marca da sua empresa na tag</h1>
+        <p class="linha-fina">Lembrança artesanal para clientes, equipes e eventos, embrulhada à mão nas cores da marca. Nota fiscal e contrato na confirmação.</p>
       </div>
 
-      <p class="preco"><strong>R$ 3,97</strong><span>a unidade, a partir de 50. Com tag personalizada, R$ 4,67.</span></p>
+      <p class="preco"><strong>R$ 3,97</strong><span>a unidade, com tag personalizada R$ 4,67. Pedido mínimo de 50 unidades.</span></p>
       <div class="acoes">
         <a class="botao" href="#orcamento" data-rastro="abertura">Pedir orçamento</a>
         <a class="link-sublinhado" href="#degustacao">Provar antes, de graça</a>
@@ -607,11 +629,17 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
 <!-- CONFIANÇA -->
 <section class="confianca" aria-label="Por que confiar">
   <div class="envolve">
-    <blockquote>Em 2026, mais de 15 mil bem-casados saíram embrulhados à mão do nosso ateliê, em 137 encomendas.</blockquote>
+    <blockquote>Em 2026, mais de 15 mil bem-casados saíram embrulhados à mão do nosso ateliê.</blockquote>
     <ul>
-      <li>Contrato e nota fiscal na confirmação</li>
-      <li>Entrega via Uber ou retirada no ateliê</li>
-      <li>Degustação grátis aos sábados</li>
+      <li data-so="casamento">Degustação grátis aos sábados</li>
+      <li data-so="casamento">Entrega no salão ou no buffet, na véspera</li>
+      <li data-so="casamento">Embrulhados à mão nas cores da festa</li>
+      <li data-so="nascimento">Pronto 1 dia depois do seu aviso</li>
+      <li data-so="nascimento">Entrega na maternidade ou em casa</li>
+      <li data-so="nascimento">Tag com o nome do bebê</li>
+      <li data-so="empresa">Nota fiscal e contrato na confirmação</li>
+      <li data-so="empresa">Logotipo da empresa na tag</li>
+      <li data-so="empresa">Entrega no endereço do evento</li>
     </ul>
   </div>
 </section>
@@ -624,15 +652,14 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
     </figure>
     <div>
       <h2 id="titulo-doce">Fofinho, molhadinho e sem cheiro de ovo</h2>
-      <p class="texto-largo">O nosso é o bem-casado tradicional: dois discos de pão de ló com um toque leve de baunilha, unidos por um doce de leite de sabor marcante e polvilhados com um açúcar bem fino, de textura diferente. Cada um é embrulhado à mão em papel crepom e amarrado com fita de cetim.</p>
+      <p class="texto-largo">O nosso é o bem-casado tradicional: dois discos de massa de pão de ló com um toque leve de baunilha, unidos por um doce de leite de sabor marcante e polvilhados com um açúcar bem fino, de textura diferente. Cada um é embrulhado à mão em papel crepom e amarrado com fita de cetim.</p>
       <dl class="ficha">
-        <div><dt>Sabor</dt><dd>Doce de leite, com massa de pão de ló</dd></div>
+        <div><dt>Sabor</dt><dd>Massa de pão de ló, com doce de leite</dd></div>
         <div><dt>Tamanho</dt><dd>5 × 5 cm, o tamanho clássico de lembrancinha</dd></div>
         <div><dt>Validade</dt><dd>4 dias fora da geladeira e 10 dias na geladeira</dd></div>
         <div><dt>Ponto ideal</dt><dd>1 dia depois de receber, por isso entregamos de preferência na véspera</dd></div>
         <div><dt>Embalagem</dt><dd>Papel crepom e fita de cetim nº 1, nas cores que você escolher</dd></div>
       </dl>
-      <p class="um-sabor">Fazemos um sabor só, de propósito: é nele que colocamos toda a técnica. Quem prova entende por que não mudamos.</p>
     </div>
   </div>
 </section>
@@ -640,8 +667,12 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
 <!-- CORES -->
 <section class="secao escuro cores" id="cores" aria-labelledby="titulo-cores">
   <div class="envolve">
-    <h2 id="titulo-cores">Escolha o papel e a fita</h2>
-    <p class="introducao">Normalmente o papel fica neutro, branco ou champanhe, e a fita traz a cor da festa. Dá para misturar cores no mesmo pedido, e o que você escolher aqui já vai junto no orçamento.</p>
+    <h2 id="titulo-cores" data-so="casamento">Escolha o papel e a fita</h2>
+    <h2 data-so="nascimento">As cores do bem-nascido</h2>
+    <h2 data-so="empresa">Nas cores da sua marca</h2>
+    <p class="introducao" data-so="casamento">Normalmente o papel fica neutro, branco ou champanhe, e a fita traz a cor da festa. Dá para misturar cores no mesmo pedido, e o que você escolher aqui já vai junto no orçamento.</p>
+    <p class="introducao" data-so="nascimento">Papel branco com fita rosa bebê aparece bastante nos bem-nascidos, mas você escolhe a cor que quiser. A tag pode levar o nome do bebê e a data, e o que você escolher aqui já vai junto no orçamento.</p>
+    <p class="introducao" data-so="empresa">Papel e fita nas cores da marca, e a tag com o logotipo da empresa. Dá para misturar cores no mesmo pedido, e o que você escolher aqui já vai junto no orçamento.</p>
 
     <div class="cores-grade">
       <div class="vitrine" id="vitrine" style="--papel:#E6D5B8;--fita:#7B7F4B">
@@ -691,41 +722,54 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
   </div>
 </section>
 
-<!-- OCASIÕES -->
-<section class="secao ocasioes" id="ocasioes" aria-labelledby="titulo-ocasioes">
+<!-- OCASIÕES: um bloco para cada ocasião -->
+<section class="secao ocasioes" id="ocasioes" aria-label="Como funciona para a sua ocasião">
   <div class="envolve">
-    <h2 id="titulo-ocasioes">O mesmo doce, do casamento à maternidade</h2>
-    <div class="ocasioes-grade">
-      <article class="ocasiao ocasiao-casamento">
-        <figure><img src="/bem-casados/img/verdes-520.webp" srcset="/bem-casados/img/verdes-520.webp 520w, /bem-casados/img/verdes-852.webp 852w" sizes="(min-width:900px) 30vw, 100vw" width="852" height="1280" loading="lazy" alt="Pirâmide de bem-casados em papel verde com fita clara numa prateleira de madeira" style="object-position:50% 68%"></figure>
-        <h3>Casamento, noivado e bodas</h3>
-        <p>Os dois discos unidos pelo recheio simbolizam a união do casal. A casa recomenda 2 bem-casados por convidado e entrega no salão, no buffet ou em casa, de preferência na véspera, quando ele está no ponto.</p>
-        <p class="nota">Para 100 convidados, o ideal são 200 bem-casados.</p>
-      </article>
-      <article class="ocasiao ocasiao-nascimento">
-        <figure><img src="/bem-casados/img/bem-nascido-560.webp" srcset="/bem-casados/img/bem-nascido-560.webp 560w, /bem-casados/img/bem-nascido-950.webp 950w" sizes="(min-width:900px) 30vw, 100vw" width="950" height="953" loading="lazy" alt="Bem-nascidos embrulhados em papel claro com tag redonda personalizada com o nome do bebê"></figure>
-        <h3>Nascimento: o bem-nascido</h3>
-        <p>O parto não tem hora marcada, então organizamos assim:</p>
-        <ol>
+    <article class="destaque" data-so="casamento">
+      <figure><img src="/bem-casados/img/verdes-852.webp" srcset="/bem-casados/img/verdes-520.webp 520w, /bem-casados/img/verdes-852.webp 852w" sizes="(min-width:900px) 40vw, 100vw" width="852" height="1280" loading="lazy" alt="Pirâmide de bem-casados em papel verde com fita clara numa prateleira de madeira" style="object-position:50% 68%"></figure>
+      <div>
+        <h2>Para o casamento</h2>
+        <p class="texto-largo">Os dois discos unidos pelo recheio simbolizam a união do casal. É o doce que fecha a festa e que os convidados levam para casa.</p>
+        <ul class="lista-destaque">
+          <li><b>Quantos pedir:</b> a casa recomenda 2 por convidado. Para 100 convidados, 200 bem-casados.</li>
+          <li><b>Entrega:</b> no salão, no buffet ou em casa, de preferência na véspera, quando ele está no ponto.</li>
+          <li><b>Cores:</b> você escolhe o papel e a fita, e pode misturar cores no mesmo pedido.</li>
+        </ul>
+        <p class="nota">Também para noivado, bodas, aniversário, batizado e formatura.</p>
+      </div>
+    </article>
+    <article class="destaque" data-so="nascimento">
+      <figure><img src="/bem-casados/img/bem-nascido-950.webp" srcset="/bem-casados/img/bem-nascido-560.webp 560w, /bem-casados/img/bem-nascido-950.webp 950w" sizes="(min-width:900px) 40vw, 100vw" width="950" height="953" loading="lazy" alt="Bem-nascidos embrulhados em papel claro com tag redonda personalizada com o nome do bebê"></figure>
+      <div>
+        <h2>Como funciona o bem-nascido</h2>
+        <p class="texto-largo">O parto não tem hora marcada, então organizamos assim:</p>
+        <ol class="passos-nascimento">
           <li>Você deixa a encomenda confirmada com o sinal de 50%.</li>
           <li>No dia em que for para a maternidade, você ou alguém da família nos avisa.</li>
           <li>A produção leva 1 dia. No dia seguinte, o bem-nascido está pronto para entrega.</li>
         </ol>
         <p class="nota">Só precisa ter alguém para receber no endereço combinado, que pode ser a maternidade.</p>
-      </article>
-      <article class="ocasiao ocasiao-empresa">
-        <figure><img src="/bem-casados/img/empresa-520.webp" srcset="/bem-casados/img/empresa-520.webp 520w, /bem-casados/img/empresa-900.webp 900w" sizes="(min-width:900px) 30vw, 100vw" width="900" height="1600" loading="lazy" alt="Bem-casado com tag de empresa num evento corporativo" style="object-position:50% 62%"></figure>
-        <h3>Empresas e eventos</h3>
-        <p>Lembrança para clientes, equipes e eventos, com a burocracia resolvida:</p>
-        <ul>
-          <li>Nota fiscal e contrato na confirmação</li>
-          <li>Tag com o logotipo da empresa</li>
-          <li>Papel e fita nas cores da marca</li>
+      </div>
+    </article>
+    <article class="destaque" data-so="empresa">
+      <figure><img src="/bem-casados/img/empresa-900.webp" srcset="/bem-casados/img/empresa-520.webp 520w, /bem-casados/img/empresa-900.webp 900w" sizes="(min-width:900px) 40vw, 100vw" width="900" height="1600" loading="lazy" alt="Bem-casado com tag de empresa num evento corporativo" style="object-position:50% 62%"></figure>
+      <div>
+        <h2>Para empresas e eventos</h2>
+        <p class="texto-largo">Lembrança para clientes, equipes e eventos, com a parte burocrática resolvida.</p>
+        <ul class="lista-destaque">
+          <li><b>Nota fiscal e contrato:</b> feitos na confirmação da encomenda.</li>
+          <li><b>Sua marca:</b> tag com o logotipo e papel e fita nas cores da empresa.</li>
+          <li><b>Pedidos grandes:</b> acima de 400 unidades, a equipe confirma a agenda de produção antes de fechar.</li>
         </ul>
         <p class="nota">CNPJ 50.904.840/0001-57.</p>
-      </article>
-    </div>
-    <p class="outras-ocasioes">Também fazemos para aniversário, batizado, chá de bebê, chá de panela e formatura. O doce é o mesmo, muda o nome e a cor do laço.</p>
+      </div>
+    </article>
+    <p class="outras-ocasioes">
+      <span>Também fazemos</span>
+      <button type="button" class="trocar-ocasiao" data-ir="casamento" data-so="nascimento empresa">bem-casados para casamento</button>
+      <button type="button" class="trocar-ocasiao" data-ir="nascimento" data-so="casamento empresa">bem-nascidos</button>
+      <button type="button" class="trocar-ocasiao" data-ir="empresa" data-so="casamento nascimento">bem-corporativos</button>
+    </p>
   </div>
 </section>
 
@@ -735,9 +779,11 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
     <h2 id="titulo-passos">Do orçamento à entrega</h2>
     <ol>
       <li><h3>Mande o pedido pelo formulário</h3><p>O WhatsApp abre com tudo escrito. Você recebe o orçamento por lá.</p></li>
-      <li><h3>Confirme com 50% de sinal</h3><p>Por Pix ou cartão de crédito. Contrato e nota fiscal saem nessa hora, se você precisar.</p></li>
-      <li><h3>Aprove a arte da tag</h3><p>Se escolheu tag, a equipe manda 3 opções de arte para você escolher uma.</p></li>
-      <li><h3>Receba na véspera</h3><p>Via Uber no endereço que você indicar, ou retire no ateliê. O restante e o frete são pagos na entrega.</p></li>
+      <li><h3>Confirme com 50% de sinal</h3><p>Por Pix ou cartão de crédito.<span data-so="empresa"> Nota fiscal e contrato saem nessa hora.</span></p></li>
+      <li><h3>Aprove a arte da tag</h3><p>Se escolheu tag, a equipe manda 3 opções de arte para você escolher uma<span data-so="nascimento">, com o nome do bebê</span><span data-so="empresa">, com o logotipo</span>.</p></li>
+      <li data-so="casamento"><h3>Receba na véspera</h3><p>Via Uber no salão, no buffet ou em casa, ou retire no ateliê. O restante e o frete são pagos na entrega.</p></li>
+      <li data-so="nascimento"><h3>Receba no dia seguinte ao aviso</h3><p>Via Uber na maternidade ou em casa, ou retire no ateliê. O restante e o frete são pagos na entrega.</p></li>
+      <li data-so="empresa"><h3>Receba no evento</h3><p>Via Uber no endereço do evento, de preferência na véspera, ou retire no ateliê. O restante e o frete são pagos na entrega.</p></li>
     </ol>
   </div>
 </section>
@@ -747,7 +793,9 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
   <div class="envolve">
     <div>
       <h2 id="titulo-degustacao">Prove antes de decidir</h2>
-      <p class="texto-largo">A degustação é grátis: 3 bem-casados para você provar com calma, com quem vai dividir a decisão.</p>
+      <p class="texto-largo" data-so="casamento">A degustação é grátis: 3 bem-casados para provar com calma, com quem vai dividir a decisão.</p>
+      <p class="texto-largo" data-so="nascimento">A degustação é grátis: 3 bem-casados para você provar com calma antes da chegada do bebê.</p>
+      <p class="texto-largo" data-so="empresa">A degustação é grátis: 3 bem-casados para provar antes de levar para os clientes ou para a equipe.</p>
       <ul class="detalhes-degustacao">
         <li><b>Quando</b><span>Aos sábados, das 10h às 17h</span></li>
         <li><b>Onde</b><span>No ateliê da Chácara Inglesa, em São Paulo</span></li>
@@ -768,10 +816,10 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
     <h2 id="titulo-depoimentos">O que dizem as clientes</h2>
     <ul class="depoimentos-lista">
       <li><figure class="depoimento"><blockquote>“Que experiência incrível! Gente, não tem como se arrepender quando se investe em qualidade. Rodei São Paulo para conhecê-los e valeu cada segundo. Que capricho, que atendimento e que doce perfeito.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Amanda Alves</figcaption></figure></li>
-      <li><figure class="depoimento"><blockquote>“Fiz os doces do meu casamento com eles e super recomendo! Massa muito macia, não cheira ovo e o doce de leite é muito bom!! Nota mil.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Mariana Vagula</figcaption></figure></li>
-      <li><figure class="depoimento"><blockquote>“Foram super queridos desde a degustação até a entrega! O bem-casado é bem molhadinho e na medida certa do doce! Comprei para o meu casamento e não me arrependo.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Maria Karoline De Sousa Alencar</figcaption></figure></li>
+      <li data-so="casamento"><figure class="depoimento"><blockquote>“Fiz os doces do meu casamento com eles e super recomendo! Massa muito macia, não cheira ovo e o doce de leite é muito bom!! Nota mil.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Mariana Vagula</figcaption></figure></li>
+      <li data-so="casamento"><figure class="depoimento"><blockquote>“Foram super queridos desde a degustação até a entrega! O bem-casado é bem molhadinho e na medida certa do doce! Comprei para o meu casamento e não me arrependo.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Maria Karoline De Sousa Alencar</figcaption></figure></li>
       <li><figure class="depoimento"><blockquote>“Precisei de bem casados de última hora. Fui super bem atendida desde o primeiro contato. Capricho na embalagem e no sabor, doce na medida certa e massa molhadinha.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Giovana Moraes</figcaption></figure></li>
-      <li><figure class="depoimento"><blockquote>“Encomendei 700 bem casados, que ficaram muito bonitos, bem embalados e deliciosos. Foi para o casamento da minha sobrinha e os bem casados foram muito elogiados.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Ana Piffer</figcaption></figure></li>
+      <li data-so="casamento"><figure class="depoimento"><blockquote>“Encomendei 700 bem casados, que ficaram muito bonitos, bem embalados e deliciosos. Foi para o casamento da minha sobrinha e os bem casados foram muito elogiados.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Ana Piffer</figcaption></figure></li>
       <li><figure class="depoimento"><blockquote>“Pensem em uns bem casados deliciosos, a apresentação então nem se fala, elegantíssima.”</blockquote><figcaption><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>Jefferson Calli</figcaption></figure></li>
     </ul>
     <p class="dica-rolar">Deslize para ver mais.</p>
@@ -791,11 +839,15 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
           <div class="opcoes-ocasiao">
             <div class="opcao-ocasiao">
               <input type="radio" name="linha" id="linha-casado" value="casado" checked>
-              <label for="linha-casado"><strong>Bem-casado</strong><span>Casamento, noivado, bodas, aniversário ou empresa</span></label>
+              <label for="linha-casado"><strong>Bem-casados</strong><span>Casamento, noivado, bodas e outras festas</span></label>
             </div>
             <div class="opcao-ocasiao">
               <input type="radio" name="linha" id="linha-nascido" value="nascido">
-              <label for="linha-nascido"><strong>Bem-nascido</strong><span>Nascimento e maternidade, pronto 1 dia depois do aviso</span></label>
+              <label for="linha-nascido"><strong>Bem-nascidos</strong><span>Nascimento, pronto 1 dia depois do aviso</span></label>
+            </div>
+            <div class="opcao-ocasiao">
+              <input type="radio" name="linha" id="linha-corporativo" value="corporativo">
+              <label for="linha-corporativo"><strong>Bem-corporativos</strong><span>Clientes, equipes e eventos de empresa</span></label>
             </div>
           </div>
         </fieldset>
@@ -804,6 +856,11 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
           <label for="nome">Seu nome</label>
           <input type="text" id="nome" name="nome" autocomplete="name" required aria-describedby="erro-nome">
           <p class="erro-campo" id="erro-nome" aria-live="polite"></p>
+        </div>
+
+        <div class="grupo" data-so="empresa">
+          <label for="empresa">Empresa <span class="suave">(opcional)</span></label>
+          <input type="text" id="empresa" name="empresa" autocomplete="organization">
         </div>
 
         <div class="duas">
@@ -849,7 +906,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
 
         <div class="grupo">
           <label for="observacoes">Observações <span class="suave">(opcional)</span></label>
-          <textarea id="observacoes" name="observacoes" placeholder="Paleta da festa, endereço de entrega, o que você quiser contar"></textarea>
+          <textarea id="observacoes" name="observacoes" placeholder="Cores, endereço de entrega, o que você quiser contar"></textarea>
         </div>
       </div>
 
@@ -876,12 +933,14 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
     </div>
     <div class="perguntas">
       <details><summary>Quanto custa?</summary><p>R$ 3,97 a unidade sem tag e R$ 4,67 com tag personalizada ou com papel dourado ou prata. O valor é por unidade e não muda com a quantidade. O frete é calculado no dia da entrega, pelo endereço.</p></details>
-      <details><summary>Qual é o pedido mínimo?</summary><p>50 bem-casados. Para casamento, a casa recomenda 2 por convidado.</p></details>
-      <details><summary>Tem outros sabores?</summary><p>Não. Fazemos um sabor só, o tradicional de doce de leite, e colocamos nele toda a técnica. Se quiser ter certeza, prove na degustação grátis.</p></details>
+      <details><summary>Qual é o pedido mínimo?</summary><p>50 unidades.<span data-so="casamento"> Para casamento, a casa recomenda 2 bem-casados por convidado.</span></p></details>
+      <details data-so="nascimento"><summary>E se o bebê nascer antes da data?</summary><p>Sem problema. A encomenda fica confirmada e, no dia em que você for para a maternidade, é só nos avisar. A produção leva 1 dia e no dia seguinte está pronto para entrega.</p></details>
+      <details data-so="empresa"><summary>Vocês atendem pedidos grandes?</summary><p>Sim. Acima de 400 unidades, a equipe confirma a agenda de produção antes de fechar.</p></details>
+      <details><summary>Tem outros sabores?</summary><p>Não. Trabalhamos com um sabor só, o tradicional de doce de leite. Se quiser provar antes, a degustação é grátis.</p></details>
       <details><summary>Quanto tempo dura?</summary><p>4 dias fora da geladeira e 10 dias na geladeira. O ponto ideal é 1 dia depois de receber, por isso o melhor é receber na véspera do evento.</p></details>
       <details><summary>Como funciona a entrega?</summary><p>Entregamos via Uber no endereço que você indicar: casa, salão, buffet ou maternidade. Precisa ter alguém para receber. O frete é pago na entrega, junto com o restante. Se preferir, retire no ateliê da Chácara Inglesa, sem frete. Para fora da cidade de São Paulo, consulte a equipe pelo WhatsApp.</p></details>
       <details><summary>Como é o pagamento?</summary><p>Para confirmar, um sinal de 50% por Pix ou cartão de crédito. No cartão, a equipe manda um link e você escolhe o parcelamento; as taxas do cartão ficam por conta da cliente. Os outros 50% são pagos na entrega, com o frete.</p></details>
-      <details><summary>Vocês fazem contrato e nota fiscal?</summary><p>Sim, os dois, no momento da confirmação da encomenda. CNPJ 50.904.840/0001-57.</p></details>
+      <details data-so="empresa"><summary>Vocês fazem contrato e nota fiscal?</summary><p>Sim, os dois, no momento da confirmação da encomenda. CNPJ 50.904.840/0001-57.</p></details>
       <details><summary>Com quanta antecedência devo encomendar?</summary><p>O quanto antes, para garantir a sua data. Se faltar menos de 10 dias, a equipe confirma a agenda de produção antes de fechar.</p></details>
       <details><summary>Consigo o tom exato da minha paleta?</summary><p>A equipe busca o tom mais próximo. Mande uma foto da cor no WhatsApp que ajuda muito. Também dá para misturar cores no mesmo pedido.</p></details>
       <details><summary>Tem versão sem glúten ou sem lactose?</summary><p>Trabalhamos só com a receita tradicional, de pão de ló e doce de leite. Se houver alergia ou restrição alimentar, fale com a equipe antes de encomendar.</p></details>
@@ -894,7 +953,9 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
 <footer class="rodape">
   <div class="envolve">
     <div class="chamada">
-      <h2>Vamos embrulhar os da sua festa?</h2>
+      <h2 data-so="casamento">Vamos embrulhar os da sua festa?</h2>
+      <h2 data-so="nascimento">Vamos preparar os do seu bebê?</h2>
+      <h2 data-so="empresa">Vamos preparar os da sua empresa?</h2>
       <a class="botao botao-claro" href="#orcamento" data-rastro="rodape">Pedir orçamento</a>
     </div>
     <div>
@@ -912,7 +973,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
 </button>
 
 <div class="barra-fixa" id="barra-fixa" aria-hidden="true">
-  <p><b>R$ 3,97</b>a unidade, a partir de 50</p>
+  <p><b>R$ 3,97</b>a unidade, mínimo de 50</p>
   <a class="botao" href="#orcamento" tabindex="-1" data-rastro="barra">Pedir orçamento</a>
 </div>
 
@@ -954,9 +1015,14 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
     ["branco", "azul-marinho"], ["champanhe", "champanhe"], ["branco", "azul-serenity"], ["branco", "rosa-bebe"]
   ];
   var TIPOS = {
-    casado: ["Casamento", "Noivado", "Bodas", "Aniversário", "Batizado", "Formatura", "Evento corporativo", "Outro"],
-    nascido: ["Nascimento", "Chá de bebê", "Batizado", "Outro"]
+    casado: ["Casamento", "Noivado", "Bodas", "Aniversário", "Batizado", "Formatura", "Outro"],
+    nascido: ["Nascimento", "Chá de bebê", "Batizado", "Outro"],
+    corporativo: ["Evento corporativo", "Presente para clientes", "Presente para a equipe", "Outro"]
   };
+  var LINHA_DA_OCASIAO = { casamento: "casado", nascimento: "nascido", empresa: "corporativo" };
+  var OCASIAO_DA_LINHA = { casado: "casamento", nascido: "nascimento", corporativo: "empresa" };
+  // Cores que a vitrine mostra em cada ocasião enquanto a pessoa não escolhe as dela
+  var CORES_DA_OCASIAO = { casamento: ["champanhe", "verde-oliva"], nascimento: ["branco", "rosa-bebe"], empresa: ["branco", "azul-marinho"] };
   var TEXTO_TAG = { casamento: "J & P", nascimento: "Chegou!", empresa: "Logo" };
 
   var raiz = document.documentElement;
@@ -999,15 +1065,19 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
     estado.ocasiao = ocasiao;
     raiz.setAttribute("data-ocasiao", ocasiao);
     botoesOcasiao.forEach(function(b){
-      var ativo = b.getAttribute("data-ocasiao") === (ocasiao === "empresa" ? "casamento" : ocasiao);
-      b.setAttribute("aria-pressed", ativo ? "true" : "false");
+      b.setAttribute("aria-pressed", b.getAttribute("data-ocasiao") === ocasiao ? "true" : "false");
     });
     if (origem !== "formulario") {
-      var linha = ocasiao === "nascimento" ? "nascido" : "casado";
+      var linha = LINHA_DA_OCASIAO[ocasiao];
       $("linha-" + linha).checked = true;
-      montarTipos(linha, ocasiao === "empresa" ? "Evento corporativo" : null);
+      montarTipos(linha);
     }
     $("texto-tag").textContent = TEXTO_TAG[ocasiao];
+    if (!estado.escolheuCores) {
+      estado.papel = CORES_DA_OCASIAO[ocasiao][0];
+      estado.fita = CORES_DA_OCASIAO[ocasiao][1];
+      if (origem !== "inicio") desenharCores();
+    }
     if (origem !== "inicio" && raiz.classList.contains("anima")) {
       document.querySelectorAll(".abertura .titulo-anima").forEach(function(h){
         h.style.setProperty("--atraso", "0s");
@@ -1053,7 +1123,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
     var lista = MAIS_PEDIDAS.slice();
     if (estado.ocasiao === "nascimento") {
       // Papel branco com fita rosa bebê aparece bastante em bem-nascido
-      lista.sort(function(a, b){ return (b[1] === "rosa-bebe" || b[1] === "azul-serenity") - (a[1] === "rosa-bebe" || a[1] === "azul-serenity"); });
+      lista.sort(function(a, b){ return (b[1] === "rosa-bebe") - (a[1] === "rosa-bebe"); });
     }
     el.innerHTML = "";
     lista.forEach(function(par){
@@ -1133,21 +1203,17 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
       campoTipo.appendChild(o);
     });
     if (TIPOS[linha].indexOf(atual) >= 0) campoTipo.value = atual;
-    $("abrir-convidados").hidden = linha === "nascido";
-    if (linha === "nascido") { $("convidados").classList.remove("aberto"); $("abrir-convidados").setAttribute("aria-expanded", "false"); }
+    $("abrir-convidados").hidden = linha !== "casado";
+    if (linha !== "casado") { $("convidados").classList.remove("aberto"); $("abrir-convidados").setAttribute("aria-expanded", "false"); }
   }
 
   document.querySelectorAll('input[name="linha"]').forEach(function(r){
     r.addEventListener("change", function(){
-      var nascido = r.value === "nascido";
       montarTipos(r.value);
-      aplicarOcasiao(nascido ? "nascimento" : (campoTipo.value === "Evento corporativo" ? "empresa" : "casamento"), "formulario");
+      aplicarOcasiao(OCASIAO_DA_LINHA[r.value], "formulario");
     });
   });
-  campoTipo.addEventListener("change", function(){
-    if (linhaAtual() === "casado") aplicarOcasiao(campoTipo.value === "Evento corporativo" ? "empresa" : "casamento", "formulario");
-  });
-  function linhaAtual(){ return $("linha-nascido").checked ? "nascido" : "casado"; }
+  function linhaAtual(){ return $("linha-nascido").checked ? "nascido" : $("linha-corporativo").checked ? "corporativo" : "casado"; }
 
   document.querySelectorAll('input[name="tag"]').forEach(function(r){
     r.addEventListener("change", function(){ estado.tag = r.value === "sim"; desenharCores(); });
@@ -1171,7 +1237,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
 
   function ajustarData(){
     var nascido = linhaAtual() === "nascido";
-    $("rotulo-data").textContent = nascido ? "Previsão do parto" : "Data do evento";
+    $("rotulo-data").textContent = nascido ? "Previsão do parto" : linhaAtual() === "corporativo" ? "Data do evento ou da entrega" : "Data do evento";
     $("ajuda-data").hidden = !nascido;
     avisarData();
   }
@@ -1239,16 +1305,19 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
     else if (campoData.value < hojeISO(0)) { erro(campoData, "erro-data", "Escolha uma data a partir de hoje."); primeiro = primeiro || campoData; }
     if (primeiro) { primeiro.focus(); return; }
 
-    var tipo = campoTipo.value + (nascido && campoTipo.value === "Nascimento" ? " (bem-nascido)" : "");
+    var corporativo = linhaAtual() === "corporativo";
+    var empresa = corporativo ? $("empresa").value.trim() : "";
+    var tipo = campoTipo.value + (nascido && campoTipo.value === "Nascimento" ? " (bem-nascido)" : "") + (corporativo && campoTipo.value !== "Evento corporativo" ? " (empresa)" : "");
     var cores = estado.escolheuCores ? "papel " + porId(PAPEIS, estado.papel).nome + " e fita " + porId(FITAS, estado.fita).nome : "ainda vou escolher";
     var obs = $("observacoes").value.trim();
 
     var mensagem =
-      "Olá, gostaria de solicitar um orçamento para " + palavra + " ✨\n\n" +
+      "Olá, gostaria de solicitar um orçamento para " + palavra + (corporativo ? " para a minha empresa" : "") + " ✨\n\n" +
       "🙋 Nome: " + nome + "\n\n" +
+      (empresa ? "🏢 Empresa: " + empresa + "\n\n" : "") +
       "🎉 Tipo de evento: " + tipo + "\n\n" +
       "🍰 Quantidade de " + palavra + ": " + q + "\n\n" +
-      "📅 " + (nascido ? "Previsão do parto" : "Data do evento") + ": " + dataBR(campoData.value) + "\n\n" +
+      "📅 " + (nascido ? "Previsão do parto" : corporativo ? "Data do evento ou da entrega" : "Data do evento") + ": " + dataBR(campoData.value) + "\n\n" +
       "🏷️ Tag personalizada: " + (estado.tag ? "sim" : "não") + "\n\n" +
       "🎀 Cores: " + cores +
       (obs ? "\n\n📝 Observações:\n" + obs : "") +
@@ -1261,7 +1330,15 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
 
     var unit = estado.tag ? PRECO.comTag : PRECO.semTag;
     // Evento próprio desta página (a home usa cta_conversion): não mexe na conversão da campanha atual
-    empurrar({ event: "orcamento_whatsapp", pagina: "bem-casados", ocasiao: nascido ? "nascimento" : estado.ocasiao, tipo_evento: campoTipo.value, quantidade: q, tag: estado.tag, valor_estimado: Math.round(q * unit * 100) / 100 });
+    empurrar({ event: "orcamento_whatsapp", pagina: "bem-casados", ocasiao: OCASIAO_DA_LINHA[linhaAtual()], tipo_evento: campoTipo.value, quantidade: q, tag: estado.tag, valor_estimado: Math.round(q * unit * 100) / 100 });
+  });
+
+  document.querySelectorAll(".trocar-ocasiao").forEach(function(b){
+    b.addEventListener("click", function(){
+      aplicarOcasiao(b.getAttribute("data-ir"));
+      empurrar({ event: "ocasiao_escolhida", pagina: "bem-casados", ocasiao: estado.ocasiao, origem: "tambem_fazemos" });
+      rolarAte(document.body);
+    });
   });
 
   $("pedir-degustacao").addEventListener("click", function(){
@@ -1363,12 +1440,12 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
       var n = 0;
       var proximo = function(){ return Math.min(0.12 * n++, 0.6); };
       sec.querySelectorAll("h2").forEach(function(h){ dividirPalavras(h); });
-      sec.querySelectorAll(":scope > .envolve > figure, .doce figure, .degustacao figure, .ocasiao figure").forEach(function(f){ marcar(f, "revela", proximo()); });
-      sec.querySelectorAll(".confianca blockquote, .introducao, .doce .texto-largo, .ficha, .um-sabor, .cores-grade .vitrine, .controles > *, .ocasiao h3, .ocasiao > p, .ocasiao ol, .ocasiao ul, .outras-ocasioes, .passos li, .degustacao .texto-largo, .detalhes-degustacao, #pedir-degustacao, .depoimentos-lista li, .campos, .fechamento, .duvida-extra, .duvida-whats, .perguntas details").forEach(function(el){ marcar(el, "surge", proximo()); });
+      sec.querySelectorAll(":scope > .envolve > figure, .doce figure, .degustacao figure, .destaque figure").forEach(function(f){ marcar(f, "revela", proximo()); });
+      sec.querySelectorAll(".confianca blockquote, .introducao, .doce .texto-largo, .ficha, .cores-grade .vitrine, .controles > *, .destaque .texto-largo, .lista-destaque, .passos-nascimento, .destaque .nota, .outras-ocasioes, .passos li, .degustacao .texto-largo, .detalhes-degustacao, #pedir-degustacao, .depoimentos-lista li, .campos, .fechamento, .duvida-extra, .duvida-whats, .perguntas details").forEach(function(el){ marcar(el, "surge", proximo()); });
       sec.querySelectorAll(".confianca li").forEach(function(li, i){ li.style.setProperty("--atraso", (0.3 + i * 0.15) + "s"); });
       sec.querySelectorAll(".passos li").forEach(function(li, i){ li.style.setProperty("--atraso", (0.25 + i * 0.22) + "s"); });
     });
-    document.querySelector(".rodape .chamada h2") && dividirPalavras(document.querySelector(".rodape .chamada h2"));
+    document.querySelectorAll(".rodape .chamada h2").forEach(dividirPalavras);
   }
   function mostrarTudo(){ document.querySelectorAll(".surge, .revela, .titulo-anima, .confianca li, .passos li, .passos ol").forEach(function(el){ el.classList.add("visivel"); }); }
 
@@ -1405,7 +1482,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
   }
 
   /* ---------- Início ---------- */
-  montarTipos(estado.ocasiao === "nascimento" ? "nascido" : "casado", estado.ocasiao === "empresa" ? "Evento corporativo" : null);
+  montarTipos(LINHA_DA_OCASIAO[estado.ocasiao]);
   aplicarOcasiao(estado.ocasiao, "inicio");
   desenharCores();
 })();
