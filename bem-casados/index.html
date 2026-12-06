@@ -186,7 +186,7 @@ html[data-ocasiao="empresa"] .variante[data-para~="empresa"]{display:block}
 .secao{padding:var(--respiro) 0}
 .doce .envolve{display:grid;gap:44px;align-items:start}
 .doce figure{margin:0;border-radius:24px;overflow:hidden;background:var(--rendado)}
-.doce figure img{width:100%;aspect-ratio:852/1007;object-fit:cover}
+.doce figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .doce h2{max-width:18ch}
 .doce .texto-largo{margin-top:22px;font-size:17px}
 .ficha{margin:34px 0 0;display:grid;border-top:1px solid var(--crepom)}
@@ -259,6 +259,52 @@ html[data-ocasiao="empresa"] .variante[data-para~="empresa"]{display:block}
 .trocar-ocasiao{border:1px solid var(--crepom-escuro);background:transparent;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:500;color:var(--cacau);cursor:pointer;transition:background-color .2s, border-color .2s}
 .trocar-ocasiao:hover{background:var(--papel-claro);border-color:var(--cacau)}
 
+/* Galeria */
+.galeria-topo{display:grid;gap:16px}
+.galeria-topo .introducao{color:var(--cacau-suave);font-size:16px;max-width:52ch}
+.mosaico{margin:40px 0 0;padding:0;list-style:none;columns:2;column-gap:12px}
+.mosaico li{break-inside:avoid;margin:0 0 12px}
+.foto-galeria{display:block;position:relative;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--rendado);cursor:zoom-in}
+.foto-galeria img{width:100%;height:auto;transition:transform 1.2s var(--suave, ease)}
+.foto-galeria span{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;text-align:left;font-size:13.5px;line-height:1.4;color:#fff;
+  background:linear-gradient(180deg, transparent, rgba(20,14,11,.72));opacity:0;transform:translateY(8px);transition:opacity .4s ease, transform .5s var(--suave, ease)}
+.galeria-acoes{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.ver-mais{font-size:15px}
+@media (max-width:899px){.mosaico.recolhido .extra{display:none}}
+@media (min-width:900px){
+  .mosaico{columns:3;column-gap:18px}
+  .mosaico li{margin-bottom:18px}
+  .ver-mais{display:none!important}
+}
+@media (hover:hover){
+  .foto-galeria:hover img{transform:scale(1.04)}
+  .foto-galeria:hover span,.foto-galeria:focus-visible span{opacity:1;transform:none}
+}
+/* Foto ampliada */
+.caixa-foto{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--linho)}
+.caixa-foto::backdrop{background:rgba(20,14,11,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.caixa-foto[open] .caixa-foto-dentro{animation:chegar-foto .5s cubic-bezier(.19,1,.22,1)}
+.caixa-foto-dentro{position:relative;height:100%;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:14px;padding:64px 16px calc(18px + env(safe-area-inset-bottom))}
+.caixa-foto figure{margin:0;display:grid;justify-items:center;gap:12px;min-height:0;max-height:100%}
+.caixa-foto img{max-width:min(92vw, 900px);max-height:calc(100dvh - 210px);width:auto;height:auto;object-fit:contain;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.caixa-foto figcaption{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;justify-content:center;text-align:center;font-size:15px;color:#E9DED3;max-width:60ch}
+.contador-foto{font-size:13px;color:#BFAE9F}
+.fechar-foto,.seta-foto{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(246,243,239,.3);background:rgba(246,243,239,.08);color:var(--linho);cursor:pointer;transition:background-color .2s}
+.fechar-foto:hover,.seta-foto:hover{background:rgba(246,243,239,.2)}
+.fechar-foto svg,.seta-foto svg{width:22px;height:22px}
+.fechar-foto{top:12px;right:12px}
+.seta-foto{top:50%;transform:translateY(-50%)}
+.seta-foto.anterior{left:16px}
+.seta-foto.proxima{right:16px}
+.quero-assim{min-height:46px;padding:11px 22px;font-size:14px}
+html.foto-aberta{overflow:hidden}
+@media (max-width:640px){
+  .seta-foto{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));transform:none;width:44px;height:44px}
+  .seta-foto.anterior{left:12px}
+  .seta-foto.proxima{right:12px}
+  .quero-assim{max-width:calc(100vw - 132px);font-size:13px;padding:10px 14px;line-height:1.25}
+}
+
 /* Passos */
 .passos{background:var(--papel-claro);border-block:1px solid rgba(203,182,164,.45)}
 .passos ol{margin:52px 0 0;padding:0;list-style:none;display:grid;gap:34px;counter-reset:etapa;position:relative}
@@ -271,7 +317,7 @@ html[data-ocasiao="empresa"] .variante[data-para~="empresa"]{display:block}
 /* Degustação */
 .degustacao .envolve{display:grid;gap:36px;align-items:center}
 .degustacao figure{margin:0;border-radius:24px;overflow:hidden;background:var(--rendado)}
-.degustacao figure img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:56% 60%}
+.degustacao figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .degustacao .texto-largo{margin-top:18px;font-size:17px}
 .detalhes-degustacao{margin:26px 0 30px;padding:0;list-style:none;display:grid;gap:8px}
 .detalhes-degustacao li{display:grid;grid-template-columns:96px 1fr;gap:12px;font-size:15px;padding-bottom:8px;border-bottom:1px solid var(--crepom)}
@@ -614,13 +660,13 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
 
     <div class="arco">
       <div class="variante" data-para="casamento">
-        <img src="/bem-casados/img/vitrine-1280.webp" srcset="/bem-casados/img/vitrine-720.webp 720w, /bem-casados/img/vitrine-1280.webp 1280w" sizes="(min-width:900px) 46vw, 100vw" width="1280" height="852" fetchpriority="high" alt="Bem-casados embrulhados em papel branco e em papel verde, com fita de cetim, arrumados nas prateleiras de uma cristaleira de madeira entre flores brancas" style="object-position:48% 50%">
+        <img src="/bem-casados/img/bem-casado3.webp" srcset="/bem-casados/img/bem-casado3-p.webp 540w, /bem-casados/img/bem-casado3.webp 888w" sizes="(min-width:900px) 46vw, 100vw" width="888" height="1261" fetchpriority="high" alt="Bem-casados em papel branco com fita verde oliva e tag com as iniciais dos noivos e a frase "Uma doce lembrança do nosso amor"" style="object-position:50% 40%">
       </div>
       <div class="variante" data-para="nascimento">
-        <img src="/bem-casados/img/bem-nascido-950.webp" srcset="/bem-casados/img/bem-nascido-560.webp 560w, /bem-casados/img/bem-nascido-950.webp 950w" sizes="(min-width:900px) 46vw, 100vw" width="950" height="953" loading="lazy" alt="Bem-nascidos em papel crepom claro amarrados com barbante e uma tag redonda escrita Kauê chegou">
+        <img src="/bem-casados/img/bem-nascido.webp" srcset="/bem-casados/img/bem-nascido-p.webp 540w, /bem-casados/img/bem-nascido.webp 989w" sizes="(min-width:900px) 46vw, 100vw" width="989" height="1226" loading="lazy" alt="Bem-nascido em papel claro com fita rosa bebê e tag redonda com o nome Heloisa, segurado na mão" style="object-position:50% 45%">
       </div>
       <div class="variante" data-para="empresa">
-        <img src="/bem-casados/img/empresa-900.webp" srcset="/bem-casados/img/empresa-520.webp 520w, /bem-casados/img/empresa-900.webp 900w" sizes="(min-width:900px) 46vw, 100vw" width="900" height="1600" loading="lazy" alt="Bem-casado em papel roxo com tag de empresa, segurado num evento corporativo" style="object-position:50% 62%">
+        <img src="/bem-casados/img/bem-corporativo2.webp" srcset="/bem-casados/img/bem-corporativo2-p.webp 540w, /bem-casados/img/bem-corporativo2.webp 1000w" sizes="(min-width:900px) 46vw, 100vw" width="1000" height="1074" loading="lazy" alt="Bem-casado em papel roxo com fita laranja e tag com o logotipo de uma empresa, segurado na mão" style="object-position:45% 50%">
       </div>
     </div>
   </div>
@@ -648,7 +694,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
 <section class="secao doce" id="o-doce" aria-labelledby="titulo-doce">
   <div class="envolve">
     <figure>
-      <img src="/bem-casados/img/servidos-852.webp" srcset="/bem-casados/img/servidos-520.webp 520w, /bem-casados/img/servidos-852.webp 852w" sizes="(min-width:900px) 40vw, 100vw" width="852" height="1007" loading="lazy" alt="Cristaleira de madeira ao ar livre com bem-casados verdes e brancos expostos nas prateleiras">
+      <img src="/bem-casados/img/geral.webp" srcset="/bem-casados/img/geral-p.webp 540w, /bem-casados/img/geral.webp 900w" sizes="(min-width:900px) 40vw, 100vw" width="900" height="1600" loading="lazy" alt="Bem-casados em papel crepom branco com laço de fita de cetim cor de cobre" style="object-position:50% 55%">
     </figure>
     <div>
       <h2 id="titulo-doce">Fofinho, molhadinho e sem cheiro de ovo</h2>
@@ -726,7 +772,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
 <section class="secao ocasioes" id="ocasioes" aria-label="Como funciona para a sua ocasião">
   <div class="envolve">
     <article class="destaque" data-so="casamento">
-      <figure><img src="/bem-casados/img/verdes-852.webp" srcset="/bem-casados/img/verdes-520.webp 520w, /bem-casados/img/verdes-852.webp 852w" sizes="(min-width:900px) 40vw, 100vw" width="852" height="1280" loading="lazy" alt="Pirâmide de bem-casados em papel verde com fita clara numa prateleira de madeira" style="object-position:50% 68%"></figure>
+      <figure><img src="/bem-casados/img/bem-casado4.webp" srcset="/bem-casados/img/bem-casado4-p.webp 540w, /bem-casados/img/bem-casado4.webp 888w" sizes="(min-width:900px) 40vw, 100vw" width="888" height="1316" loading="lazy" alt="Bem-casados em papel branco com fita cor de cobre e tag floral escrita Bem casados com os nomes dos noivos" style="object-position:50% 45%"></figure>
       <div>
         <h2>Para o casamento</h2>
         <p class="texto-largo">Os dois discos unidos pelo recheio simbolizam a união do casal. É o doce que fecha a festa e que os convidados levam para casa.</p>
@@ -739,7 +785,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
       </div>
     </article>
     <article class="destaque" data-so="nascimento">
-      <figure><img src="/bem-casados/img/bem-nascido-950.webp" srcset="/bem-casados/img/bem-nascido-560.webp 560w, /bem-casados/img/bem-nascido-950.webp 950w" sizes="(min-width:900px) 40vw, 100vw" width="950" height="953" loading="lazy" alt="Bem-nascidos embrulhados em papel claro com tag redonda personalizada com o nome do bebê"></figure>
+      <figure><img src="/bem-casados/img/bem-nascido2.webp" srcset="/bem-casados/img/bem-nascido2-p.webp 540w, /bem-casados/img/bem-nascido2.webp 1000w" sizes="(min-width:900px) 40vw, 100vw" width="1000" height="1048" loading="lazy" alt="Bem-nascido em papel claro com fita azul e tag redonda com as iniciais JB, segurado na mão"></figure>
       <div>
         <h2>Como funciona o bem-nascido</h2>
         <p class="texto-largo">O parto não tem hora marcada, então organizamos assim:</p>
@@ -752,7 +798,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
       </div>
     </article>
     <article class="destaque" data-so="empresa">
-      <figure><img src="/bem-casados/img/empresa-900.webp" srcset="/bem-casados/img/empresa-520.webp 520w, /bem-casados/img/empresa-900.webp 900w" sizes="(min-width:900px) 40vw, 100vw" width="900" height="1600" loading="lazy" alt="Bem-casado com tag de empresa num evento corporativo" style="object-position:50% 62%"></figure>
+      <figure><img src="/bem-casados/img/bem-corporativo.webp" srcset="/bem-casados/img/bem-corporativo-p.webp 540w, /bem-casados/img/bem-corporativo.webp 900w" sizes="(min-width:900px) 40vw, 100vw" width="900" height="1600" loading="lazy" alt="Bem-casados em papel roxo com fita branca com a marca da empresa, numa mesa de evento ao lado de garrafas de água" style="object-position:50% 60%"></figure>
       <div>
         <h2>Para empresas e eventos</h2>
         <p class="texto-largo">Lembrança para clientes, equipes e eventos, com a parte burocrática resolvida.</p>
@@ -770,6 +816,23 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
       <button type="button" class="trocar-ocasiao" data-ir="nascimento" data-so="casamento empresa">bem-nascidos</button>
       <button type="button" class="trocar-ocasiao" data-ir="empresa" data-so="casamento nascimento">bem-corporativos</button>
     </p>
+  </div>
+</section>
+
+<!-- GALERIA: fotos da ocasião escolhida + as gerais -->
+<section class="secao galeria" id="galeria" aria-labelledby="titulo-galeria">
+  <div class="envolve">
+    <div class="galeria-topo">
+      <h2 id="titulo-galeria" data-so="casamento">Bem-casados que já embrulhamos</h2>
+      <h2 data-so="nascimento">Bem-nascidos que já embrulhamos</h2>
+      <h2 data-so="empresa">Bem-corporativos que já entregamos</h2>
+      <p class="introducao">Fotos de encomendas de verdade. Toque numa foto para ver maior.</p>
+    </div>
+    <ul class="mosaico recolhido" id="mosaico"></ul>
+    <div class="galeria-acoes">
+      <button type="button" class="botao-texto ver-mais" id="ver-mais" hidden>Ver todas as fotos</button>
+      <a class="botao" href="#orcamento" data-rastro="galeria">Pedir orçamento</a>
+    </div>
   </div>
 </section>
 
@@ -806,7 +869,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
         Agendar degustação
       </button>
     </div>
-    <figure><img src="/bem-casados/img/prateleira-832.webp" width="832" height="375" loading="lazy" alt="Bem-casados em papel branco com fita verde oliva empilhados numa prateleira de madeira escura, ao lado de flores brancas"></figure>
+    <figure><img src="/bem-casados/img/geral3.webp" srcset="/bem-casados/img/geral3-p.webp 540w, /bem-casados/img/geral3.webp 900w" sizes="(min-width:900px) 45vw, 100vw" width="900" height="1224" loading="lazy" alt="Bem-casados em papel crepom off white com laço de fita de cetim marrom"></figure>
   </div>
 </section>
 
@@ -968,6 +1031,25 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
   </div>
 </footer>
 
+<dialog class="caixa-foto" id="caixa-foto" aria-labelledby="legenda-foto">
+  <div class="caixa-foto-dentro">
+    <button type="button" class="fechar-foto" id="fechar-foto" aria-label="Fechar a foto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <figure>
+      <img id="foto-grande" src="data:," alt="">
+      <figcaption><span id="legenda-foto"></span><span class="contador-foto" id="contador-foto"></span></figcaption>
+    </figure>
+    <button type="button" class="seta-foto anterior" id="foto-anterior" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="seta-foto proxima" id="foto-proxima" aria-label="Próxima foto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="botao botao-claro quero-assim" id="quero-assim">Quero um assim no meu orçamento</button>
+  </div>
+</dialog>
+
 <button type="button" class="ao-topo" id="ao-topo" aria-label="Voltar ao topo" tabindex="-1">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
@@ -1088,6 +1170,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
       });
     }
     montarSugestoes();
+    montarGaleria();
     ajustarData();
     atualizarEstimativa();
   }
@@ -1189,6 +1272,123 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
     el.innerHTML = '<span class="mini" style="background:' + p.cor + ';--f:' + f.cor + '" aria-hidden="true"></span><p>Papel ' + p.nome + ' e fita ' + f.nome + '</p><div class="acoes-cor"><a class="botao-texto" href="#cores">Trocar</a><button type="button" class="botao-texto" id="tirar-cores">Decidir depois</button></div>';
     $("tirar-cores").addEventListener("click", function(){ estado.escolheuCores = false; desenharResumoCores(); });
   }
+
+  /* ---------- Galeria ---------- */
+  // Fotos de encomendas reais: as da ocasião escolhida, intercaladas com as gerais (que valem para todas)
+  var FOTOS = {
+    "geral": { w: 900, h: 1600, legenda: "Papel branco e fita cor de cobre" },
+    "geral2": { w: 900, h: 1372, legenda: "Papel dourado e fita champanhe" },
+    "geral3": { w: 900, h: 1224, legenda: "Papel off white e fita marrom" },
+    "geral4": { w: 900, h: 1182, legenda: "Papel off white e fita verde oliva" },
+    "bem-casado": { w: 1000, h: 1000, legenda: "Papel branco e fita rose gold" },
+    "bem-casado2": { w: 1000, h: 666, legenda: "Bem-casados expostos na cristaleira da festa" },
+    "bem-casado3": { w: 888, h: 1261, legenda: "Fita verde oliva e tag com as iniciais e uma frase" },
+    "bem-casado4": { w: 888, h: 1316, legenda: "Fita cor de cobre e tag floral com os nomes dos noivos" },
+    "bem-casado5": { w: 900, h: 1470, legenda: "Fita verde oliva e tag redonda com monograma e versículo" },
+    "bem-casado6": { w: 900, h: 1453, legenda: "Bodas de prata: fita verde oliva e tag com moldura dourada" },
+    "bem-casado7": { w: 900, h: 1455, legenda: "Fita pink e tag floral com os nomes dos noivos" },
+    "bem-casado8": { w: 900, h: 1547, legenda: "Fita verde oliva e tag redonda com as iniciais e a data" },
+    "bem-corporativo": { w: 900, h: 1600, legenda: "Papel roxo e fita com a marca da empresa, num evento" },
+    "bem-corporativo2": { w: 1000, h: 1074, legenda: "Papel roxo, fita laranja e tag com o logotipo" },
+    "bem-corporativo3": { w: 853, h: 1095, legenda: "Papel roxo, fita azul e tag redonda com o logotipo" },
+    "bem-nascido": { w: 989, h: 1226, legenda: "Fita rosa bebê e tag com o nome do bebê" },
+    "bem-nascido2": { w: 1000, h: 1048, legenda: "Fita azul e tag redonda com as iniciais do bebê" }
+  };
+  var GALERIA = {
+    casamento: ["bem-casado5", "geral", "bem-casado7", "bem-casado", "geral4", "bem-casado8", "bem-casado6", "geral3", "bem-casado2", "bem-casado3", "geral2", "bem-casado4"],
+    nascimento: ["bem-nascido", "geral", "bem-nascido2", "geral4", "geral3", "geral2"],
+    empresa: ["bem-corporativo2", "geral", "bem-corporativo3", "geral4", "bem-corporativo", "geral3", "geral2"]
+  };
+  var NO_CELULAR = 6;
+  var mosaico = $("mosaico"), verMais = $("ver-mais");
+  var fotosAtuais = [];
+
+  function montarGaleria(){
+    fotosAtuais = GALERIA[estado.ocasiao] || GALERIA.casamento;
+    mosaico.innerHTML = "";
+    mosaico.classList.add("recolhido");
+    fotosAtuais.forEach(function(nome, i){
+      var f = FOTOS[nome];
+      var li = document.createElement("li");
+      if (i >= NO_CELULAR) li.className = "extra";
+      li.innerHTML = '<button type="button" class="foto-galeria" data-i="' + i + '" aria-label="Ver maior: ' + f.legenda + '">' +
+        '<img src="/bem-casados/img/' + nome + '-p.webp" srcset="/bem-casados/img/' + nome + '-p.webp 540w, /bem-casados/img/' + nome + '.webp ' + f.w + 'w" sizes="(min-width:900px) 30vw, 50vw" width="' + f.w + '" height="' + f.h + '" loading="lazy" alt="' + f.legenda + '">' +
+        '<span aria-hidden="true">' + f.legenda + '</span></button>';
+      mosaico.appendChild(li);
+      if (raiz.classList.contains("anima") && typeof vistos !== "undefined" && vistos) {
+        li.classList.add("surge");
+        li.style.setProperty("--atraso", ((i % 3) * 0.09) + "s");
+        vistos.observe(li);
+      }
+    });
+    verMais.hidden = fotosAtuais.length <= NO_CELULAR;
+    verMais.textContent = "Ver todas as fotos (" + fotosAtuais.length + ")";
+  }
+  verMais.addEventListener("click", function(){
+    mosaico.classList.remove("recolhido");
+    verMais.hidden = true;
+    var primeiraNova = mosaico.querySelector(".extra .foto-galeria");
+    if (primeiraNova) primeiraNova.focus({ preventScroll: true });
+    empurrar({ event: "galeria_ver_todas", pagina: "bem-casados", ocasiao: estado.ocasiao });
+  });
+
+  // Foto ampliada: setas, teclado, deslizar no celular e "Quero um assim"
+  var caixa = $("caixa-foto"), fotoGrande = $("foto-grande"), atual = 0, quemAbriu = null;
+  function mostrarFoto(i){
+    atual = (i + fotosAtuais.length) % fotosAtuais.length;
+    var nome = fotosAtuais[atual], f = FOTOS[nome];
+    fotoGrande.src = "/bem-casados/img/" + nome + ".webp";
+    fotoGrande.width = f.w; fotoGrande.height = f.h;
+    fotoGrande.alt = f.legenda;
+    $("legenda-foto").textContent = f.legenda;
+    $("contador-foto").textContent = (atual + 1) + " de " + fotosAtuais.length;
+    [atual + 1, atual - 1].forEach(function(j){ var vizinha = fotosAtuais[(j + fotosAtuais.length) % fotosAtuais.length]; new Image().src = "/bem-casados/img/" + vizinha + ".webp"; });
+  }
+  function abrirFoto(i, botao){
+    quemAbriu = botao || null;
+    mostrarFoto(i);
+    if (caixa.showModal) caixa.showModal(); else caixa.setAttribute("open", "");
+    raiz.classList.add("foto-aberta");
+    empurrar({ event: "galeria_foto", pagina: "bem-casados", ocasiao: estado.ocasiao, foto: fotosAtuais[i] });
+  }
+  function fecharFoto(){
+    if (caixa.open) { if (caixa.close) caixa.close(); else caixa.removeAttribute("open"); }
+  }
+  caixa.addEventListener("close", function(){
+    raiz.classList.remove("foto-aberta");
+    if (quemAbriu) quemAbriu.focus({ preventScroll: true });
+  });
+  mosaico.addEventListener("click", function(e){
+    var b = e.target.closest(".foto-galeria");
+    if (b) abrirFoto(Number(b.getAttribute("data-i")), b);
+  });
+  $("foto-anterior").addEventListener("click", function(){ mostrarFoto(atual - 1); });
+  $("foto-proxima").addEventListener("click", function(){ mostrarFoto(atual + 1); });
+  $("fechar-foto").addEventListener("click", fecharFoto);
+  caixa.addEventListener("click", function(e){ if (e.target === caixa || e.target.classList.contains("caixa-foto-dentro")) fecharFoto(); });
+  caixa.addEventListener("keydown", function(e){
+    if (e.key === "ArrowLeft") { e.preventDefault(); mostrarFoto(atual - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); mostrarFoto(atual + 1); }
+  });
+  var toqueX = null;
+  caixa.addEventListener("touchstart", function(e){ toqueX = e.touches[0].clientX; }, { passive: true });
+  caixa.addEventListener("touchend", function(e){
+    if (toqueX === null) return;
+    var dx = e.changedTouches[0].clientX - toqueX;
+    if (Math.abs(dx) > 50) mostrarFoto(atual + (dx < 0 ? 1 : -1));
+    toqueX = null;
+  }, { passive: true });
+  $("quero-assim").addEventListener("click", function(){
+    var f = FOTOS[fotosAtuais[atual]];
+    var obs = $("observacoes");
+    var linha = "Referência da galeria: " + f.legenda + ".";
+    if (obs.value.indexOf(linha) < 0) obs.value = (obs.value.trim() ? obs.value.trim() + "\n" : "") + linha;
+    quemAbriu = null;
+    fecharFoto();
+    empurrar({ event: "galeria_referencia", pagina: "bem-casados", ocasiao: estado.ocasiao, foto: fotosAtuais[atual] });
+    rolarAte($("orcamento"));
+    setTimeout(function(){ $("nome").focus({ preventScroll: true }); }, 900);
+  });
 
   /* ---------- Formulário ---------- */
   var form = $("formulario");
