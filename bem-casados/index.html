@@ -35,7 +35,7 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.docu
 (function(){
   try {
     var o = (new URLSearchParams(location.search).get('ocasiao') || '').toLowerCase();
-    var mapa = { nascimento: 'nascimento', 'bem-nascido': 'nascimento', bemnascido: 'nascimento', maternidade: 'nascimento', empresa: 'empresa', : 'empresa', s: 'empresa', 'bem-': 'empresa', casamento: 'casamento', 'bem-casado': 'casamento' };
+    var mapa = { nascimento: 'nascimento', 'bem-nascido': 'nascimento', bemnascido: 'nascimento', maternidade: 'nascimento', empresa: 'empresa', corporativo: 'empresa', corporativos: 'empresa', 'bem-corporativo': 'empresa', casamento: 'casamento', 'bem-casado': 'casamento' };
     if (mapa[o]) document.documentElement.setAttribute('data-ocasiao', mapa[o]);
   } catch (e) {}
 })();
@@ -633,7 +633,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
         <div class="alternador" role="group" aria-labelledby="rotulo-ocasiao">
           <button type="button" data-ocasiao="casamento" aria-pressed="true"><span>Bem-</span><span>casados</span></button>
           <button type="button" data-ocasiao="nascimento" aria-pressed="false"><span>Bem-</span><span>nascidos</span></button>
-          <button type="button" data-ocasiao="empresa" aria-pressed="false"><span>Bem-</span><span>s</span></button>
+          <button type="button" data-ocasiao="empresa" aria-pressed="false"><span>Bem-</span><span>corporativos</span></button>
         </div>
       </div>
 
@@ -647,7 +647,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
         <p class="mesmo-doce">É o nosso bem-casado de doce de leite, com o nome de quem acabou de chegar.</p>
       </div>
       <div class="variante" data-para="empresa">
-        <h1>Bem-s com a marca da sua empresa na tag</h1>
+        <h1>Bem-corporativos com a marca da sua empresa na tag</h1>
         <p class="linha-fina">Lembrança artesanal para clientes, equipes e eventos, embrulhada à mão nas cores da marca. Nota fiscal e contrato na confirmação.</p>
       </div>
 
@@ -666,7 +666,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
         <img src="/bem-casados/img/bem-nascido.webp" srcset="/bem-casados/img/bem-nascido-p.webp 540w, /bem-casados/img/bem-nascido.webp 989w" sizes="(min-width:900px) 46vw, 100vw" width="989" height="1226" loading="lazy" alt="Bem-nascido em papel claro com fita rosa bebê e tag redonda com o nome Heloisa, segurado na mão" style="object-position:50% 45%">
       </div>
       <div class="variante" data-para="empresa">
-        <img src="/bem-casados/img/bem--mao.webp" srcset="/bem-casados/img/bem--mao-p.webp 540w, /bem-casados/img/bem--mao.webp 900w" sizes="(min-width:900px) 46vw, 100vw" width="900" height="1600" loading="lazy" alt="Bem-casado em papel roxo com fita branca com a marca monday.com, segurado na mão num evento" style="object-position:50% 60%">
+        <img src="/bem-casados/img/empresa-900.webp" srcset="/bem-casados/img/empresa-520.webp 520w, /bem-casados/img/empresa-900.webp 900w" sizes="(min-width:900px) 46vw, 100vw" width="900" height="1600" loading="lazy" alt="Bem-casado em papel roxo com fita branca com a marca monday.com, segurado na mão num evento" style="object-position:50% 60%">
       </div>
     </div>
   </div>
@@ -798,7 +798,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
       </div>
     </article>
     <article class="destaque" data-so="empresa">
-      <figure><img src="/bem-casados/img/bem-3.webp" srcset="/bem-casados/img/bem-3-p.webp 540w, /bem-casados/img/bem-3.webp 853w" sizes="(min-width:900px) 40vw, 100vw" width="853" height="1095" loading="lazy" alt="Bem-casados em papel roxo com fita azul e tag redonda com o logotipo FM/Derraik" style="object-position:50% 50%"></figure>
+      <figure><img src="/bem-casados/img/bem-corporativo3.webp" srcset="/bem-casados/img/bem-corporativo3-p.webp 540w, /bem-casados/img/bem-corporativo3.webp 853w" sizes="(min-width:900px) 40vw, 100vw" width="853" height="1095" loading="lazy" alt="Bem-casados em papel roxo com fita azul e tag redonda com o logotipo FM/Derraik" style="object-position:50% 50%"></figure>
       <div>
         <h2>Para empresas e eventos</h2>
         <p class="texto-largo">Lembrança para clientes, equipes e eventos, com a parte burocrática resolvida.</p>
@@ -814,7 +814,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
       <span>Também fazemos</span>
       <button type="button" class="trocar-ocasiao" data-ir="casamento" data-so="nascimento empresa">bem-casados para casamento</button>
       <button type="button" class="trocar-ocasiao" data-ir="nascimento" data-so="casamento empresa">bem-nascidos</button>
-      <button type="button" class="trocar-ocasiao" data-ir="empresa" data-so="casamento nascimento">bem-s</button>
+      <button type="button" class="trocar-ocasiao" data-ir="empresa" data-so="casamento nascimento">bem-corporativos</button>
     </p>
   </div>
 </section>
@@ -825,7 +825,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
     <div class="galeria-topo">
       <h2 id="titulo-galeria" data-so="casamento">Bem-casados que já embrulhamos</h2>
       <h2 data-so="nascimento">Bem-nascidos que já embrulhamos</h2>
-      <h2 data-so="empresa">Bem-s que já entregamos</h2>
+      <h2 data-so="empresa">Bem-corporativos que já entregamos</h2>
       <p class="introducao">Fotos de encomendas de verdade. Toque numa foto para ver maior.</p>
     </div>
     <ul class="mosaico recolhido" id="mosaico"></ul>
@@ -870,7 +870,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
       </button>
     </div>
     <figure data-so="casamento nascimento"><img src="/bem-casados/img/geral3.webp" srcset="/bem-casados/img/geral3-p.webp 540w, /bem-casados/img/geral3.webp 900w" sizes="(min-width:900px) 45vw, 100vw" width="900" height="1224" loading="lazy" alt="Bem-casados em papel crepom off white com laço de fita de cetim marrom"></figure>
-    <figure data-so="empresa"><img src="/bem-casados/img/bem-2.webp" srcset="/bem-casados/img/bem-2-p.webp 540w, /bem-casados/img/bem-2.webp 1000w" sizes="(min-width:900px) 45vw, 100vw" width="1000" height="1074" loading="lazy" alt="Bem-casado em papel roxo com fita laranja e tag com o logotipo do Grupo E3+, segurado na mão" style="object-position:45% 50%"></figure>
+    <figure data-so="empresa"><img src="/bem-casados/img/bem-corporativo2.webp" srcset="/bem-casados/img/bem-corporativo2-p.webp 540w, /bem-casados/img/bem-corporativo2.webp 1000w" sizes="(min-width:900px) 45vw, 100vw" width="1000" height="1074" loading="lazy" alt="Bem-casado em papel roxo com fita laranja e tag com o logotipo do Grupo E3+, segurado na mão" style="object-position:45% 50%"></figure>
   </div>
 </section>
 
@@ -1290,7 +1290,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
     "bem-casado7": { w: 900, h: 1455, legenda: "Fita pink e tag floral com os nomes dos noivos" },
     "bem-casado8": { w: 900, h: 1547, legenda: "Fita verde oliva e tag redonda com as iniciais e a data" },
     "bem-corporativo": { w: 900, h: 1600, legenda: "Papel roxo e fita com a marca da empresa, num evento" },
-    "empresa-900": { w: 900, h: 1600, legenda: "Papel roxo e fita com a marca da empresa, entregue no evento" },
+    "bem-corporativo-mao": { w: 900, h: 1600, legenda: "Papel roxo e fita com a marca da empresa, entregue no evento", arquivo: "empresa-900", pequeno: "empresa-520", larguraPequeno: 520 },
     "bem-corporativo2": { w: 1000, h: 1074, legenda: "Papel roxo, fita laranja e tag com o logotipo" },
     "bem-corporativo3": { w: 853, h: 1095, legenda: "Papel roxo, fita azul e tag redonda com o logotipo" },
     "bem-nascido": { w: 989, h: 1226, legenda: "Fita rosa bebê e tag com o nome do bebê" },
@@ -1299,7 +1299,7 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
   var GALERIA = {
     casamento: ["bem-casado5", "geral", "bem-casado7", "bem-casado", "geral4", "bem-casado8", "bem-casado6", "geral3", "bem-casado2", "bem-casado3", "geral2", "bem-casado4"],
     nascimento: ["bem-nascido", "geral", "bem-nascido2", "geral4", "geral3", "geral2"],
-    empresa: ["empresa-900", "geral", "bem-corporativo3", "geral4", "bem-corporativo2", "geral3", "bem-corporativo", "geral2"]
+    empresa: ["bem-corporativo-mao", "geral", "bem-corporativo3", "geral4", "bem-corporativo2", "geral3", "bem-corporativo", "geral2"]
   };
   var NO_CELULAR = 6;
   var mosaico = $("mosaico"), verMais = $("ver-mais");
@@ -1311,10 +1311,11 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
     mosaico.classList.add("recolhido");
     fotosAtuais.forEach(function(nome, i){
       var f = FOTOS[nome];
+      var grande = f.arquivo || nome, pequeno = f.pequeno || (nome + "-p"), larguraPequeno = f.larguraPequeno || 540;
       var li = document.createElement("li");
       if (i >= NO_CELULAR) li.className = "extra";
       li.innerHTML = '<button type="button" class="foto-galeria" data-i="' + i + '" aria-label="Ver maior: ' + f.legenda + '">' +
-        '<img src="/bem-casados/img/' + nome + '-p.webp" srcset="/bem-casados/img/' + nome + '-p.webp 540w, /bem-casados/img/' + nome + '.webp ' + f.w + 'w" sizes="(min-width:900px) 30vw, 50vw" width="' + f.w + '" height="' + f.h + '" loading="lazy" alt="' + f.legenda + '">' +
+        '<img src="/bem-casados/img/' + pequeno + '.webp" srcset="/bem-casados/img/' + pequeno + '.webp ' + larguraPequeno + 'w, /bem-casados/img/' + grande + '.webp ' + f.w + 'w" sizes="(min-width:900px) 30vw, 50vw" width="' + f.w + '" height="' + f.h + '" loading="lazy" alt="' + f.legenda + '">' +
         '<span aria-hidden="true">' + f.legenda + '</span></button>';
       mosaico.appendChild(li);
       if (raiz.classList.contains("anima") && typeof vistos !== "undefined" && vistos) {
@@ -1339,12 +1340,12 @@ html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
   function mostrarFoto(i){
     atual = (i + fotosAtuais.length) % fotosAtuais.length;
     var nome = fotosAtuais[atual], f = FOTOS[nome];
-    fotoGrande.src = "/bem-casados/img/" + nome + ".webp";
+    fotoGrande.src = "/bem-casados/img/" + (f.arquivo || nome) + ".webp";
     fotoGrande.width = f.w; fotoGrande.height = f.h;
     fotoGrande.alt = f.legenda;
     $("legenda-foto").textContent = f.legenda;
     $("contador-foto").textContent = (atual + 1) + " de " + fotosAtuais.length;
-    [atual + 1, atual - 1].forEach(function(j){ var vizinha = fotosAtuais[(j + fotosAtuais.length) % fotosAtuais.length]; new Image().src = "/bem-casados/img/" + vizinha + ".webp"; });
+    [atual + 1, atual - 1].forEach(function(j){ var vizinha = fotosAtuais[(j + fotosAtuais.length) % fotosAtuais.length]; new Image().src = "/bem-casados/img/" + (FOTOS[vizinha].arquivo || vizinha) + ".webp"; });
   }
   function abrirFoto(i, botao){
     quemAbriu = botao || null;
