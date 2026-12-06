@@ -27,6 +27,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
 <script>
+// Animações só quando há JavaScript e a pessoa não pediu menos movimento (sem isso, tudo aparece parado e visível)
+try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anima'); } catch (e) {}
+</script>
+<script>
 // Ocasião vinda do anúncio (?ocasiao=nascimento | empresa | casamento): define o texto antes de desenhar a página
 (function(){
   try {
@@ -373,6 +377,67 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cacau);b
   .controles{gap:26px}
 }
 
+/* ---------- Rolagem personalizada ---------- */
+html{scrollbar-color:var(--crepom-escuro) var(--linho);scrollbar-width:thin}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--linho)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg, var(--crepom) 0%, var(--crepom-escuro) 55%, var(--taupe) 100%);border-radius:999px;border:3px solid var(--linho)}
+::-webkit-scrollbar-thumb:hover{background:var(--cacau-suave)}
+::selection{background:var(--rendado);color:var(--noz)}
+html.anima{scroll-behavior:auto}
+section[id]{scroll-margin-top:68px}
+/* Fita de cetim no alto da tela que enche conforme a página desce */
+.fita-progresso{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none}
+.fita-progresso span{display:block;height:100%;transform-origin:0 50%;transform:scaleX(var(--progresso, 0));
+  background:linear-gradient(180deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 45%, rgba(0,0,0,.18) 100%), var(--fita-escolhida);
+  transition:background-color .4s ease}
+@supports (animation-timeline: scroll()){
+  .fita-progresso span{animation:encher-fita linear both;animation-timeline:scroll(root)}
+  @keyframes encher-fita{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+.ao-topo{position:fixed;right:28px;bottom:28px;z-index:40;width:52px;height:52px;border-radius:50%;border:1px solid rgba(203,182,164,.8);background:rgba(246,243,239,.94);
+  color:var(--cacau);display:none;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);transition:opacity .35s ease, transform .35s ease, background-color .2s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ao-topo svg{width:18px;height:18px}
+.ao-topo:hover{background:#fff}
+.ao-topo.mostrar{opacity:1;transform:none}
+
+/* ---------- Animações ---------- */
+:root{--suave:cubic-bezier(.19,1,.22,1);--cortina:cubic-bezier(.7,0,.2,1)}
+/* Títulos: cada palavra sobe de dentro de uma "janela" */
+.palavra{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .02em .18em;margin:-.14em -.02em -.18em}
+.palavra > span{display:inline-block;transition:transform 1.1s var(--suave) calc(var(--atraso, 0s) + var(--i, 0) * 42ms)}
+html.anima .titulo-anima:not(.visivel) .palavra > span{transform:translateY(110%)}
+/* Blocos: surgem devagar */
+html.anima .surge{opacity:0;transform:translateY(26px);transition:opacity 1s var(--suave) var(--atraso, 0s), transform 1.1s var(--suave) var(--atraso, 0s)}
+html.anima .surge.visivel{opacity:1;transform:none}
+/* Fotos: cortina que abre de baixo para cima e a foto se ajeitando no lugar */
+html.anima .revela{clip-path:inset(100% 0 0 0 round var(--raio-revela, 24px));transition:clip-path 1.35s var(--cortina) var(--atraso, 0s)}
+html.anima .revela img{transform:scale(1.14);transition:transform 2.2s var(--suave) var(--atraso, 0s)}
+html.anima .revela.visivel{clip-path:inset(0 0 0 0 round var(--raio-revela, 24px))}
+html.anima .revela.visivel img{transform:scale(1)}
+.arco.revela{--raio-revela:999px 999px 28px 28px}
+.ocasiao figure.revela{--raio-revela:200px 200px 22px 22px}
+/* Trocar a ocasião: a foto e o texto novos chegam com calma */
+html.anima .arco .variante{animation:chegar-foto 1s var(--suave)}
+html.anima .abertura .variante .linha-fina, html.anima .abertura .variante .mesmo-doce{animation:chegar-texto .9s var(--suave) both}
+@keyframes chegar-foto{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+@keyframes chegar-texto{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* A fita dos passos se desenha e os números aparecem um a um */
+html.anima .passos ol::before{transform:scaleY(0);transform-origin:50% 0;transition:transform 1.6s var(--cortina) .2s, background-color .4s ease}
+html.anima .passos ol.visivel::before{transform:none}
+html.anima .passos li::before{transform:scale(.4);opacity:0;transition:transform .8s var(--suave) var(--atraso, 0s), opacity .5s ease var(--atraso, 0s)}
+html.anima .passos li.visivel::before{transform:none;opacity:1}
+html.anima .confianca li::before{transform:scaleX(0) translateY(-2px);transform-origin:0 50%;transition:transform 1s var(--cortina) var(--atraso, 0s), background-color .4s ease}
+html.anima .confianca li.visivel::before{transform:translateY(-2px)}
+/* Dúvidas: a resposta abre deslizando */
+html.anima .perguntas details[open] p{animation:chegar-texto .5s var(--suave)}
+/* Botão principal: brilho de cetim ao passar o mouse */
+.botao{position:relative;overflow:hidden;isolation:isolate}
+.botao::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%);transform:translateX(-120%);transition:transform .9s var(--suave)}
+.botao:hover::after{transform:translateX(120%)}
+.botao-claro::after{background:linear-gradient(110deg, transparent 30%, rgba(203,182,164,.45) 50%, transparent 70%)}
+@media (hover:none){.botao::after{display:none}}
+
 /* Telas maiores */
 @media (min-width:640px){
   .duas{grid-template-columns:1fr 1fr}
@@ -401,9 +466,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cacau);b
   .rodape{padding-bottom:64px}
   .rodape .envolve{grid-template-columns:1.3fr 1fr 1fr;align-items:start}
   .barra-fixa{display:none}
+  .ao-topo{display:grid}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .fita-progresso span{animation:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
 }
 </style>
@@ -412,6 +479,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cacau);b
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M62532ZT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<div class="fita-progresso" aria-hidden="true"><span></span></div>
 
 <!-- Desenho do bem-casado embrulhado (papel crepom + fita de cetim), usado na vitrine de cores -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -839,6 +907,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cacau);b
   </div>
 </footer>
 
+<button type="button" class="ao-topo" id="ao-topo" aria-label="Voltar ao topo" tabindex="-1">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
 <div class="barra-fixa" id="barra-fixa" aria-hidden="true">
   <p><b>R$ 3,97</b>a unidade, a partir de 50</p>
   <a class="botao" href="#orcamento" tabindex="-1" data-rastro="barra">Pedir orçamento</a>
@@ -936,6 +1008,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cacau);b
       montarTipos(linha, ocasiao === "empresa" ? "Evento corporativo" : null);
     }
     $("texto-tag").textContent = TEXTO_TAG[ocasiao];
+    if (origem !== "inicio" && raiz.classList.contains("anima")) {
+      document.querySelectorAll(".abertura .titulo-anima").forEach(function(h){
+        h.style.setProperty("--atraso", "0s");
+        document.querySelectorAll(".abertura .linha-fina, .abertura .mesmo-doce").forEach(function(p){ p.style.setProperty("animation-delay", ".2s"); });
+        h.classList.remove("visivel");
+        void h.offsetWidth;
+        requestAnimationFrame(function(){ h.classList.add("visivel"); });
+      });
+    }
     montarSugestoes();
     ajustarData();
     atualizarEstimativa();
@@ -1024,7 +1105,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cacau);b
     estado.escolheuCores = true;
     desenharCores();
     empurrar({ event: "cores_no_orcamento", pagina: "bem-casados" });
-    $("orcamento").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    rolarAte($("orcamento"));
     setTimeout(function(){ $("nome").focus({ preventScroll: true }); }, 600);
   });
 
@@ -1196,6 +1277,132 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cacau);b
   document.querySelectorAll("[data-rastro]").forEach(function(a){
     a.addEventListener("click", function(){ empurrar({ event: "ir_para_orcamento", pagina: "bem-casados", origem: a.getAttribute("data-rastro") }); });
   });
+
+  /* ---------- Rolagem: suave, com o cabeçalho descontado, e a fita de progresso ---------- */
+  var animar = raiz.classList.contains("anima");
+  var rolando = null;
+  function rolarAte(alvo){
+    if (!alvo) return;
+    var destino = Math.max(0, alvo.getBoundingClientRect().top + window.scrollY - (topo.offsetHeight || 68));
+    if (!animar) { window.scrollTo(0, destino); return; }
+    var inicio = window.scrollY, distancia = destino - inicio;
+    var duracao = Math.min(1150, Math.max(550, Math.abs(distancia) * 0.3));
+    var t0 = null;
+    if (rolando) cancelAnimationFrame(rolando);
+    var curva = function(t){ return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var passo = function(agora){
+      if (t0 === null) t0 = agora;
+      var t = Math.min(1, (agora - t0) / duracao);
+      window.scrollTo(0, inicio + distancia * curva(t));
+      rolando = t < 1 ? requestAnimationFrame(passo) : null;
+    };
+    rolando = requestAnimationFrame(passo);
+  }
+  // A pessoa mexeu na rolagem: para a animação na hora
+  ["wheel", "touchstart", "keydown"].forEach(function(ev){
+    window.addEventListener(ev, function(){ if (rolando) { cancelAnimationFrame(rolando); rolando = null; } }, { passive: true });
+  });
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    var alvo = id && document.getElementById(id);
+    if (!alvo) return;
+    e.preventDefault();
+    rolarAte(alvo);
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+  });
+
+  var fita = document.querySelector(".fita-progresso span");
+  var aoTopo = $("ao-topo");
+  var usaLinhaDoTempo = window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()");
+  var agendado = false;
+  function aoRolar(){
+    agendado = false;
+    var maximo = document.documentElement.scrollHeight - window.innerHeight;
+    if (!usaLinhaDoTempo) fita.style.setProperty("--progresso", maximo > 0 ? Math.min(1, window.scrollY / maximo).toFixed(4) : 0);
+    var mostrar = window.scrollY > 1200;
+    aoTopo.classList.toggle("mostrar", mostrar);
+    aoTopo.tabIndex = mostrar ? 0 : -1;
+  }
+  window.addEventListener("scroll", function(){ if (!agendado) { agendado = true; requestAnimationFrame(aoRolar); } }, { passive: true });
+  aoRolar();
+  aoTopo.addEventListener("click", function(){ rolarAte(document.body); setTimeout(function(){ document.querySelector(".alternador button").focus({ preventScroll: true }); }, 900); });
+
+  /* ---------- Animações de entrada ---------- */
+  // Quebra o título em palavras (cada uma sobe de dentro de uma janela); o texto continua igual para leitores de tela
+  function dividirPalavras(el){
+    if (el.getAttribute("data-dividido")) return;
+    var texto = el.textContent.trim().split(/\s+/);
+    el.textContent = "";
+    texto.forEach(function(p, i){
+      var fora = document.createElement("span"); fora.className = "palavra";
+      var dentro = document.createElement("span"); dentro.textContent = p; dentro.style.setProperty("--i", i);
+      fora.appendChild(dentro); el.appendChild(fora);
+      if (i < texto.length - 1) el.appendChild(document.createTextNode(" "));
+    });
+    el.classList.add("titulo-anima");
+    el.setAttribute("data-dividido", "1");
+  }
+  function marcar(el, classe, atraso){
+    if (!el) return;
+    el.classList.add(classe);
+    if (atraso) el.style.setProperty("--atraso", atraso + "s");
+  }
+  function revelarAbertura(){
+    document.querySelectorAll(".abertura h1").forEach(function(h){ dividirPalavras(h); h.style.setProperty("--atraso", ".15s"); });
+    marcar(document.querySelector(".escolha-ocasiao"), "surge", 0.05);
+    document.querySelectorAll(".abertura .linha-fina").forEach(function(p){ p.style.setProperty("animation-delay", ".55s"); });
+    document.querySelectorAll(".abertura .mesmo-doce").forEach(function(p){ p.style.setProperty("animation-delay", ".65s"); });
+    marcar(document.querySelector(".abertura .preco"), "surge", 0.7);
+    marcar(document.querySelector(".abertura .acoes"), "surge", 0.82);
+    marcar(document.querySelector(".abertura .arco"), "revela", 0.1);
+  }
+  function prepararSecoes(){
+    document.querySelectorAll("main section:not(.abertura)").forEach(function(sec){
+      var n = 0;
+      var proximo = function(){ return Math.min(0.12 * n++, 0.6); };
+      sec.querySelectorAll("h2").forEach(function(h){ dividirPalavras(h); });
+      sec.querySelectorAll(":scope > .envolve > figure, .doce figure, .degustacao figure, .ocasiao figure").forEach(function(f){ marcar(f, "revela", proximo()); });
+      sec.querySelectorAll(".confianca blockquote, .introducao, .doce .texto-largo, .ficha, .um-sabor, .cores-grade .vitrine, .controles > *, .ocasiao h3, .ocasiao > p, .ocasiao ol, .ocasiao ul, .outras-ocasioes, .passos li, .degustacao .texto-largo, .detalhes-degustacao, #pedir-degustacao, .depoimentos-lista li, .campos, .fechamento, .duvida-extra, .duvida-whats, .perguntas details").forEach(function(el){ marcar(el, "surge", proximo()); });
+      sec.querySelectorAll(".confianca li").forEach(function(li, i){ li.style.setProperty("--atraso", (0.3 + i * 0.15) + "s"); });
+      sec.querySelectorAll(".passos li").forEach(function(li, i){ li.style.setProperty("--atraso", (0.25 + i * 0.22) + "s"); });
+    });
+    document.querySelector(".rodape .chamada h2") && dividirPalavras(document.querySelector(".rodape .chamada h2"));
+  }
+  function mostrarTudo(){ document.querySelectorAll(".surge, .revela, .titulo-anima, .confianca li, .passos li, .passos ol").forEach(function(el){ el.classList.add("visivel"); }); }
+
+  if (animar) {
+    revelarAbertura();
+    prepararSecoes();
+    // abertura: começa no quadro seguinte, para a transição acontecer
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      document.querySelectorAll(".abertura .titulo-anima, .abertura .surge, .abertura .revela").forEach(function(el){ el.classList.add("visivel"); });
+    }); });
+    if ("IntersectionObserver" in window) {
+      var vistos = new IntersectionObserver(function(entradas){
+        entradas.forEach(function(e){
+          if (!e.isIntersecting) return;
+          e.target.classList.add("visivel");
+          vistos.unobserve(e.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+      document.querySelectorAll("main section:not(.abertura) .surge, main section:not(.abertura) .titulo-anima, .confianca li, .passos li, .passos ol, .rodape .titulo-anima").forEach(function(el){ vistos.observe(el); });
+      // Foto com a cortina fechada (clip-path) não conta como visível para o navegador: observa a moldura de fora
+      var pelosPais = new IntersectionObserver(function(entradas){
+        entradas.forEach(function(e){
+          if (!e.isIntersecting) return;
+          e.target.querySelectorAll(":scope > .revela").forEach(function(f){ f.classList.add("visivel"); });
+          pelosPais.unobserve(e.target);
+        });
+      }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
+      document.querySelectorAll("main section:not(.abertura) .revela").forEach(function(f){ pelosPais.observe(f.parentElement); });
+    } else {
+      mostrarTudo();
+    }
+    // Segurança: se algo ficou escondido (aba em segundo plano, impressão), mostra tudo depois de um tempo
+    window.addEventListener("beforeprint", mostrarTudo);
+  }
 
   /* ---------- Início ---------- */
   montarTipos(estado.ocasiao === "nascimento" ? "nascido" : "casado", estado.ocasiao === "empresa" ? "Evento corporativo" : null);
